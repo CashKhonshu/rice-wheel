@@ -24,7 +24,6 @@ PARTS = {
     "claude": ("Claude card on the desktop, shows your plan limits", "claude", (), (".config/dms/plugins/claudeUsage/",)),
     "phone": ("Phone in the bar (KDE Connect)", "kdeconnect-cli", ("kdeconnect",), ()),
     "emoji": ("Emoji picker (SUPER + .)", "hypremoji", ("hypremoji",), (".config/hypremoji/",)),
-    "autoclick": ("Autoclicker (F6)", "ydotool", ("ydotool", "python-evdev"), (".config/hypr/autoclick.lua", ".config/quickshell/autoclick/", ".local/bin/autoclick")),
 }
 LOOKS = ("white", "glass", "legacy")
 HEADINGS = {"white": "Looks", "kitty": "Programs", "keys": "Extras"}

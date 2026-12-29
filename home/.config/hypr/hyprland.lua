@@ -263,7 +263,6 @@ hl.config({
 
 local mainMod = "SUPER"
 
-require("autoclick") -- F6 opens the autoclicker window
 require("rice-wheel") -- the round button on the desktop that switches the look
 hl.bind("ALT + Print", hl.dsp.exec_cmd("dms screenshot window"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd("dms ipc call processlist focusOrToggle"))

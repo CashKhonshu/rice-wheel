@@ -16,12 +16,13 @@ import menu, vesktop
 REPO, H = Path(__file__).resolve().parent, Path.home()
 BACKUPS = H / ".local/share/rice-wheel-backup"
 LOOKS, SESSION = ".local/share/rice-themes", ".local/state/dms/session.json"
+SPOTIFAST = ".config/spotifast/settings.json"
 PLUGINS, HYPRSPLIT = ".config/dms/plugins", ".config/hypr/hyprsplit"
 MINE = {f".config/hypr/dms/{f}.lua" for f in ("outputs", "binds", "binds-user")}  # monitors and keys of this PC, only created when missing
 CHOICE = ".local/state/rice-wheel-parts"  # what was ticked the last time
 HYPR, KEYS, OLD = (f".config/hypr/{f}.lua" for f in ("hyprland", "my-keybinds", "my-old-hyprland"))
 WIDGETS = {"clock": "modernClock", "claude": "claudeUsage", "phone": "dankKDEConnect"}
-HYPR_LINES = {"qt": r"QT_(QPA_PLATFORMTHEME|STYLE_OVERRIDE)", "phone": "kdeconnectd", "emoji": r'hypremoji("\)|/\?)', "autoclick": r'require\("autoclick"\)'}  # lines in hyprland.lua that belong to a part
+HYPR_LINES = {"qt": r"QT_(QPA_PLATFORMTHEME|STYLE_OVERRIDE)", "phone": "kdeconnectd", "emoji": r'hypremoji("\)|/\?)'}  # lines in hyprland.lua that belong to a part
 HYPRSPLIT_SOURCE = "https://github.com/shezdy/hyprsplit", "6b00b677d8905fb38779c91e12d6294e0e586a44"
 # the wheel is in the middle of the screen: the Claude card goes below it, the clock above. x and y are fractions of the screen.
 PLACES = {"dw_1797622766850_fm204gcob": {"width": 440, "height": 200, "x": 0, "y": .333}, "dw_1794056710642_0ljqpsgms": {"width": 640, "height": 170, "x": 0, "y": -.273}}
@@ -98,6 +99,16 @@ def shell(on):  # stopped while its files change, because it writes them back
     print("The shell has not answered yet. If the bar is missing, run: dms run")
 
 
+def spotifast():
+    """switches the theme on, returns whether that worked"""
+    file = H / SPOTIFAST
+    if run("pgrep", "-x", "spotifast").returncode == 0: return False  # it writes its settings back when it closes
+    try: settings = json.loads(file.read_text()) if file.exists() else {}
+    except ValueError: return False
+    put(SPOTIFAST, json.dumps(settings | {"custom_theme": "Glass.json"}, indent=2, ensure_ascii=False).encode(), file.stat().st_mode & 0o777 if file.exists() else 0o644)
+    return True
+
+
 def check():
     if missing := [p for p in ("Hyprland", "hyprctl", "dms", "qs", "git", "gsettings", "pgrep") if not shutil.which(p)]: sys.exit("Install these first (see README): " + ", ".join(missing))
     if "HYPRLAND_INSTANCE_SIGNATURE" not in os.environ: sys.exit("Run this inside a running Hyprland session.")
@@ -128,7 +139,8 @@ def install(parts):
 
         for rel in [k for part in ("json", "ini", "files", "tails") for k in looks[start][part]]:  # a switch writes to these, also to files of apps that are not in home/
             if (H / rel).exists(): backup.save(rel)
-        for rel in (SESSION, CHOICE, f"{LOOKS}/lock", ".local/state/rice-theme", ".local/state/rice-theme-steam", *(f".config/vesktop/settings/{f}" for f in ("settings.json", "settings.json.before-rice"))): backup.save(rel)
+        for rel in (SESSION, CHOICE, f"{LOOKS}/lock", ".local/state/rice-theme", ".local/state/rice-theme-steam", *(f".config/vesktop/settings/{f}" for f in ("settings.json", "settings.json.before-rice")), SPOTIFAST):
+            if wanted(rel): backup.save(rel)
 
         for name in set(menu.LOOKS) - parts:  # from an earlier install, so that the wheel does not show it any more
             if (H / LOOKS / f"{name}.json").exists(): backup.save(f"{LOOKS}/{name}.json"); (H / LOOKS / f"{name}.json").unlink()
@@ -186,6 +198,7 @@ def install(parts):
     done = run(sys.executable, "-B", str(H / ".local/bin/rice-theme"), start)
     if done.returncode: sys.exit(f"The look could not be switched on:\n{done.stdout}\nTo go back: python3 install.py undo")
     if "vesktop" in parts and (todo := vesktop.switch_on()): print(f"The Discord theme is not on yet. {todo}")
+    if "spotifast" in parts and not spotifast(): print('The theme of Spotifast is there but not on yet. Choose "Glass" in its settings, or quit Spotifast and install again.')
     run("qs", "kill", "-c", "rice-wheel"); run("qs", "-d", "-c", "rice-wheel")
     if own: print(f"Your own keybinds stay. They are read from ~/{OLD}, change them there.")
     elif "keys" not in parts: print("No hyprland.lua with your own keybinds was found, so the keybinds of the rice were installed.")

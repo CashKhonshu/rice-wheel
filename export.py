@@ -7,15 +7,15 @@ from pathlib import Path
 REPO, H = Path(__file__).resolve().parent, Path.home()
 OUT = REPO / "home"
 FILES = """
-.config/hypr/hyprland.lua .config/hypr/autoclick.lua .config/hypr/liquid-glass.lua .config/hypr/rice-wheel.lua .config/hypr/ultrawhite.lua
+.config/hypr/hyprland.lua .config/hypr/liquid-glass.lua .config/hypr/rice-wheel.lua .config/hypr/ultrawhite.lua
 .config/hypr/scripts/togglefloat.sh .config/hypr/dms/layout.lua .config/hypremoji/hypremoji.lua .config/hypremoji/config.json .config/hypremoji/style.css
 .config/dms/settings.json .config/dms/plugin_settings.json .config/dms/themes/*/theme.json .config/dms/plugins/claudeUsage/*
-.config/quickshell/rice-wheel/* .config/quickshell/autoclick/shell.qml .config/kitty/kitty.conf .config/kitty/dank-*.conf .config/kitty/liquid-glass.conf .config/kitty/ultrawhite.conf
+.config/quickshell/rice-wheel/* .config/kitty/kitty.conf .config/kitty/dank-*.conf .config/kitty/liquid-glass.conf .config/kitty/ultrawhite.conf
 .config/btop/btop.conf .config/btop/themes/ultrawhite.theme .config/neofetch/config.conf .config/neofetch/waifu/ascii/arch-ascii.txt .nanorc
 .config/Kvantum/kvantum.kvconfig .config/Kvantum/KvGlass/* .config/Kvantum/LiquidGlass/* .config/Kvantum/Ultrawhite/* .config/qt5ct/qt5ct.conf .config/qt6ct/qt6ct.conf .config/kdeglobals .config/dolphinrc
 .config/gtk-3.0/gtk.css .config/gtk-3.0/dank-colors.css .config/gtk-3.0/settings.ini .config/gtk-4.0/gtk.css .config/gtk-4.0/dank-colors.css .config/gtk-4.0/settings.ini
 .config/vesktop/settings/quickCss.css .config/spotifast/themes/Glass.json .config/systemd/user/steam-icon-daemon.service
-.local/bin/rice-theme .local/bin/autoclick .local/bin/dms-hide-windows.sh .local/bin/steam-icon-daemon.sh .local/bin/cpdesktop
+.local/bin/rice-theme .local/bin/dms-hide-windows.sh .local/bin/steam-icon-daemon.sh .local/bin/cpdesktop
 .local/share/rice-themes/test_rice_theme.py .local/share/color-schemes/LiquidGlass.colors .local/share/color-schemes/Ultrawhite.colors .local/share/color-schemes/DankMatugen.colors
 .local/share/themes/LiquidGlass/index.theme .local/share/themes/LiquidGlass/gtk-3.0/* .local/share/prism-glass/glass.css .local/share/prism-glass/prism-glass.c
 .local/share/Steam/millennium/themes/LiquidGlass/* .local/share/Steam/millennium/themes/Ultrawhite/*
@@ -50,7 +50,7 @@ def hyprland(t):
     t = cut(t, r'^hl\.device\(\{\n    name = "weylus-stylus".*?^\}\)\n\n', r'^hl\.device\(\{\n    name = "weylus-touch".*?^\}\)\n\n',
             r'^hl\.on\("hyprland\.start", function \(\) \n  hl\.exec_cmd\("librepods.*?^end\)\n\n', r'^hl\.on\("hyprland\.start", function \(\)\n  hl\.exec_cmd\("gsr-ui.*?^end\)\n\n',
             r'^-- hl\.on\("hyprland\.start".*?^-- end\)\n\n', r'^hl\.window_rule\(\{\n    match = \{ class = "\^\(larp.*?^\}\)\n\n', r'^hl\.window_rule\(\{\n    match = \{ class = "\^\(victory.*?^\}\)\n\n',
-            r'^--\[\[ \n\nhl\.window_rule\(\{\n    match = \{ class = "\^\(gamescope\).*?^\]\]\n\n', r"^-- Num5 opens the.*?(?=^require\(\"liquid-glass\"\))", r"^-- WORKSPACE BS\n\n--\[\[.*?^\]\]\n\n")
+            r'^--\[\[ \n\nhl\.window_rule\(\{\n    match = \{ class = "\^\(gamescope\).*?^\]\]\n\n', r"^-- Num5 opens the.*?(?=^require\(\"liquid-glass\"\))", r'^require\("autoclick"\)[^\n]*\n', r"^-- WORKSPACE BS\n\n--\[\[.*?^\]\]\n\n")
     t = re.sub(r"^hl\.monitor\(\{.*?^\}\)\n\n", "", t, flags=re.M | re.S)
     t = re.sub(r"^.*(?:nvidia|NVD_BACKEND|WLR_NO_HARDWARE).*\n", "", t, flags=re.M)
     return re.sub(r"sensitivity = [-\d.]+", "sensitivity = @SENSITIVITY@", re.sub(r'kb_layout = "\w+"', 'kb_layout = "@KB_LAYOUT@"', t))

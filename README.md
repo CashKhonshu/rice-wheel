@@ -45,7 +45,7 @@ A menu opens. Move with the arrow keys, tick with `Space`, press `a` for everyth
 
 - **Looks**: one, two or all three. The wheel only shows the ones you ticked.
 - **Programs**: kitty, neofetch, btop, nano, Qt apps, GTK apps, Firefox, VS Code, Vesktop, Spotifast, Steam, Prism. A program you leave out keeps its own look, also when you switch. If a ticked one is missing, the installer asks before it installs it. Steam needs the multilib repository.
-- **Extras**: the keybinds, white app icons, clock, Claude card, phone in the bar, emoji picker, autoclicker.
+- **Extras**: the keybinds, white app icons, clock, Claude card, phone in the bar, emoji picker.
 
 Then log out and in once. To change your choice or to update, run `git pull` and `python3 install.py` again. It remembers what you ticked.
 
@@ -77,7 +77,6 @@ And these belong to the wheel and the rest:
 | `SUPER` `Q` / `E` / `F` | Terminal / files / Firefox |
 | `SUPER` `C` | Close the window |
 | `SUPER` `1`…`0` | Workspaces, each monitor has its own ten |
-| `F6` | Autoclicker window |
 
 All other keys are in [hyprland.lua](home/.config/hypr/hyprland.lua).
 
@@ -89,13 +88,12 @@ All other keys are in [hyprland.lua](home/.config/hypr/hyprland.lua).
 | Dolphin and other Qt or GTK apps | Nothing. Reopen a window that was open during the switch. |
 | VS Code | Nothing. It needs to have been started once before the install. |
 | Firefox | Restart it once after the install |
-| [Spotifast](https://github.com/crmne/spotifast) | Choose the theme "Glass" in its settings once |
+| [Spotifast](https://github.com/crmne/spotifast) | Nothing, if it was closed during the install. Its own theme "Glass" is included and switched on. Otherwise choose "Glass" in its settings once. |
 | [Vesktop](https://github.com/Vencord/Vesktop) | Nothing, if it was installed and closed during the install. Otherwise quit it (right click on its tray icon) and run `python3 vesktop.py`. The Flatpak version is not supported. |
 | Steam | Install [Millennium](https://github.com/SteamClientHomebrew/Millennium). Ultrawhite has its own theme. Liquid Glass and Legacy use [Aika](https://github.com/hatewxb/Aika), so install that too. A clear glass theme is included as well: choose "Liquid Glass" in Millennium. Steam changes when it is started the next time. |
 | Prism (the download manager) | Build the small add-on with the command at the top of [prism-glass.c](home/.local/share/prism-glass/prism-glass.c), then start Prism with `LD_PRELOAD` set to the `.so` file |
 | Icons for games in the dock | `systemctl --user enable --now steam-icon-daemon` |
 | Claude card on the desktop | Shows your plan limits if you use Claude Code. It asks Anthropic for them with the login Claude Code saved on your PC ([usage.sh](home/.config/dms/plugins/claudeUsage/usage.sh)). Leave it out in the menu if you don't want it. |
-| Autoclicker (`F6`) | It needs access to `/dev/uinput`: `sudo pacman -S ydotool` brings the rule for that, then `sudo usermod -aG input $USER` and log in again. Programs you run can then also read your keyboard and mouse directly. |
 
 After a Steam update, run `python3 build.py` in `~/.local/share/Steam/millennium/themes/LiquidGlass` and then in `Ultrawhite`.
 

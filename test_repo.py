@@ -116,7 +116,7 @@ def test_apps_that_were_not_chosen_stay_as_they_are_also_after_a_switch(pc):
     assert {k: v for k, v in everything(home).items() if k in OTHERS} == {k: v for k, v in before.items() if k in OTHERS}
     new = {n.split("/")[1] for n in everything(home).keys() - before.keys() if n.startswith(".config/")}
     assert new == {"dms", "hypr", "kitty", "quickshell"}, new
-    env = (home / ".config/hypr/hyprland.lua").read_text(); assert "kvantum" not in env and "hypremoji\")" not in env and "autoclick" not in env and "kdeconnect" not in env
+    env = (home / ".config/hypr/hyprland.lua").read_text(); assert "kvantum" not in env and "hypremoji\")" not in env and "kdeconnect" not in env
     settings = json.loads((home / ".config/dms/settings.json").read_text()); assert settings["desktopWidgetInstances"] == [] and "dankKDEConnect" not in json.dumps(settings["barConfigs"])
     install("undo"); assert everything(home) == before
 
@@ -155,6 +155,33 @@ def test_undo_also_removes_plugin_downloads_into_a_folder_that_was_there(pc):
     (home.parent / "bin/dms").write_text('#!/bin/sh\n[ "$2" = restore ] && /usr/bin/mkdir -p "$HOME/.config/dms/plugins/.repos/new" && echo b > "$HOME/.config/dms/plugins/.repos/new/b"\nexit 0\n')
     install("all"); assert (home / ".config/dms/plugins/.repos/new/b").exists()
     install("undo"); assert everything(home) == before
+
+
+SPOTIFAST = ".config/spotifast/settings.json"
+
+
+def test_spotifast_gets_the_glass_theme_and_keeps_other_settings(pc):
+    home, install = pc
+    install("glass", "spotifast"); assert json.loads((home / SPOTIFAST).read_text()) == {"custom_theme": "Glass.json"}  # never started before
+    install("undo"); write(home, {SPOTIFAST: '{"theme": "light", "custom_theme": "Nord.json", "volume": 33}'}); before = everything(home)
+    out = install("glass", "spotifast").stdout
+    assert json.loads((home / SPOTIFAST).read_text()) == {"theme": "light", "custom_theme": "Glass.json", "volume": 33} and "Spotifast" not in out
+    install("undo"); assert everything(home) == before
+    install("glass"); assert (home / SPOTIFAST).read_bytes() == before[SPOTIFAST]
+
+
+@pytest.mark.parametrize("text, running", [('{"volume": 33}', True), ("broken", False)])
+def test_spotifast_settings_stay_when_they_cannot_be_changed(pc, text, running):
+    home, install = pc
+    write(home, {SPOTIFAST: text}); (home.parent / "bin/pgrep").write_text(f'#!/bin/sh\n[ "$2" = spotifast ] && exit {0 if running else 1}\nexit 1\n')
+    (home.parent / "bin/spotifast").write_text("#!/bin/sh\n"); (home.parent / "bin/spotifast").chmod(0o755)
+    assert "Glass" in install("glass", "spotifast").stdout and (home / SPOTIFAST).read_text() == text
+
+
+def test_undo_leaves_apps_alone_that_were_not_chosen(pc):
+    home, install = pc
+    write(home, {VESKTOP + "/settings.json": "{}"}); install("glass"); write(home, {VESKTOP + "/settings.json": '{"changed": 1}'})
+    install("undo"); assert (home / VESKTOP / "settings.json").read_text() == '{"changed": 1}'
 
 
 def test_without_own_keybinds_those_of_the_rice_are_installed(pc):
