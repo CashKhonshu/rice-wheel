@@ -12,7 +12,7 @@ def pc(tmp_path):
     """an empty home and stand-ins for the programs that would touch the real desktop"""
     home, fake = tmp_path / "home", tmp_path / "bin"
     home.mkdir(); fake.mkdir()
-    for name, code in {"dms": 0, "hyprctl": 0, "gsettings": 0, "qs": 0, "Hyprland": 0, "systemctl": 1, "pkill": 0, "pgrep": 1, "git": 0}.items():
+    for name, code in {"dms": 0, "hyprctl": 0, "gsettings": 0, "qs": 0, "Hyprland": 0, "systemctl": 1, "pkill": 0, "pgrep": 1, "git": 0, "vesktop": 0}.items():
         (fake / name).write_text(f"#!/bin/sh\nexit {code}\n"); (fake / name).chmod(0o755)
     for name in ("python3", "sh", "env"): (fake / name).symlink_to(f"/usr/bin/{name}")
     (home / ".config/mozilla/firefox/abc.default-release").mkdir(parents=True)
@@ -52,6 +52,40 @@ def test_undo_brings_back_exactly_what_was_there(pc):
     assert "colorTheme" in (home / ".config/Code/User/settings.json").read_text()
     assert install("undo").returncode == 0
     assert everything(home) == before and (home / ".nanorc").is_symlink()
+
+
+VESKTOP = ".config/vesktop/settings"
+
+
+def vesktop(home, running=False):
+    fake = home.parent / "bin"
+    (fake / "vesktop").write_text("#!/bin/sh\n"); (fake / "vesktop").chmod(0o755)
+    (fake / "pgrep").write_text(f"#!/bin/sh\nexit {0 if running else 1}\n")
+    return subprocess.run([sys.executable, "-B", str(REPO / "vesktop.py")], env={"HOME": str(home), "PATH": str(fake)}, capture_output=True, text=True)
+
+
+def test_vesktop_gets_its_theme_switched_on_and_keeps_other_settings(pc):
+    home, install = pc
+    (home / VESKTOP).mkdir(parents=True); own = home / VESKTOP / "settings.json"
+    own.write_text('{"useQuickCss": false, "themeLinks": ["https://example.org/a.css"], "plugins": {"X": {"enabled": true}}}')
+    before = everything(home); install()
+    s = json.loads(own.read_text())
+    assert s["useQuickCss"] and s["transparent"] and s["plugins"] == {"X": {"enabled": True}} and len(s["themeLinks"]) == 2
+    assert vesktop(home).returncode == 0 and json.loads(own.read_text()) == s  # again changes nothing
+    install("undo"); assert everything(home) == before
+
+
+def test_vesktop_script_brings_lost_colours_back_for_the_look_that_is_on(pc):
+    home, install = pc
+    install(); css = home / VESKTOP / "quickCss.css"; css.write_text("/* mine */"); (home / ".local/state/rice-theme").write_text("white\n")
+    assert vesktop(home).returncode == 0
+    assert "Ultrawhite" in css.read_text() and "Liquid Glass" not in css.read_text() and "--app-bg" in css.read_text()
+    assert (home / VESKTOP / "quickCss.css.before-rice").read_text() == "/* mine */"
+
+
+def test_vesktop_script_waits_until_vesktop_is_closed(pc):
+    home, _ = pc
+    assert vesktop(home, running=True).returncode != 0 and not (home / VESKTOP).exists()
 
 
 def test_a_second_install_keeps_changes_made_in_between(pc):

@@ -70,7 +70,7 @@ All other keys are in [hyprland.lua](home/.config/hypr/hyprland.lua).
 | VS Code | Nothing. It needs to have been started once before the install. |
 | Firefox | Restart it once after the install |
 | [Spotifast](https://github.com/crmne/spotifast) | Choose the theme "Glass" in its settings once |
-| [Vesktop](https://github.com/Vencord/Vesktop) | In the Vencord settings turn on QuickCSS and transparency, and add this theme link: `https://capnkitten.github.io/Material-Discord/Material-Discord.theme.css` |
+| [Vesktop](https://github.com/Vencord/Vesktop) | Nothing, if it was installed and closed during the install. Otherwise quit it (right click on its tray icon) and run `python3 vesktop.py`. The Flatpak version is not supported. |
 | Steam | Install [Millennium](https://github.com/SteamClientHomebrew/Millennium). Ultrawhite has its own theme. Liquid Glass and Legacy use [Aika](https://github.com/hatewxb/Aika), so install that too. A clear glass theme is included as well: choose "Liquid Glass" in Millennium. Steam changes when it is started the next time. |
 | Prism (the download manager) | Build the small add-on with the command at the top of [prism-glass.c](home/.local/share/prism-glass/prism-glass.c), then start Prism with `LD_PRELOAD` set to the `.so` file |
 | Icons for games in the dock | `systemctl --user enable --now steam-icon-daemon` |

@@ -6,7 +6,10 @@
 
 Every file it replaces is kept in ~/.local/share/rice-wheel-backup."""
 import json, os, re, shutil, subprocess, sys, tempfile, time
+from datetime import datetime
 from pathlib import Path
+
+import vesktop
 
 REPO, H = Path(__file__).resolve().parent, Path.home()
 BACKUPS = H / ".local/share/rice-wheel-backup"
@@ -67,7 +70,7 @@ def install():
         for cmd in (["clone", "-q", HYPRSPLIT_SOURCE[0], split], ["-C", split, "checkout", "-q", HYPRSPLIT_SOURCE[1]], ["-C", split, "apply", str(REPO / "patches/hyprsplit.patch")]):
             if (done := run("git", *cmd)).returncode: sys.exit("Nothing was changed, hyprsplit could not be downloaded:\n" + done.stdout)
 
-        profile, backup = firefox(), Backup(BACKUPS / time.strftime("%Y-%m-%d-%H%M%S"))
+        profile, backup = firefox(), Backup(BACKUPS / datetime.now().strftime("%Y-%m-%d-%H%M%S-%f"))
         words = {"@HOME@": str(H), "@FIREFOX@": profile, "@KB_LAYOUT@": option("input:kb_layout", "str", "us"), "@SENSITIVITY@": f"{option('input:sensitivity', 'float', 0):g}"}
         def fill(text): return re.sub("|".join(words), lambda m: words[m[0]] or m[0], text)
 
@@ -80,7 +83,7 @@ def install():
 
         for rel in [k for part in ("json", "ini", "files", "tails") for k in looks["glass"][part]]:  # a switch writes to these, also to files of apps that are not in home/
             if (H / rel).exists(): backup.save(rel)
-        for rel in (SESSION, f"{LOOKS}/lock", ".local/state/rice-theme", ".local/state/rice-theme-steam"): backup.save(rel)
+        for rel in (SESSION, f"{LOOKS}/lock", ".local/state/rice-theme", ".local/state/rice-theme-steam", *(f".config/vesktop/settings/{f}" for f in ("settings.json", "settings.json.before-rice"))): backup.save(rel)
 
         for src in sorted((REPO / "home").rglob("*")):
             rel = fill(str(src.relative_to(REPO / "home")))
@@ -125,6 +128,7 @@ def install():
     put(".local/state/rice-theme", b"none\n", 0o644)  # so that the switch below applies the whole look
     done = run(sys.executable, "-B", str(H / ".local/bin/rice-theme"), "glass")
     if done.returncode: sys.exit(f"The look could not be switched on:\n{done.stdout}\nTo go back: python3 install.py undo")
+    if todo := vesktop.switch_on(): print(f"The Discord theme is not on yet. {todo}")
     run("qs", "kill", "-c", "rice-wheel"); run("qs", "-d", "-c", "rice-wheel")
     print("Installed. Click the round button in the middle of the desktop, or press SUPER+X and then T.\nLog out and in once, so that Hyprland and all apps start with the new files.\nTo go back: python3 install.py undo")
 
