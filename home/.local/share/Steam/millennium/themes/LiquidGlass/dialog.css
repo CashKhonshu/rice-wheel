@@ -1,0 +1,9 @@
+/* Settings, dialogs, friends and chat. These windows have no alpha channel, so they get a solid dark base. */
+@import url("./recolor.css");
+@import url("./glass.css");
+
+html, html body { background: transparent; }
+/* not the panels of the in-game overlay: a solid base there would cover the game */
+html:not(:has(> body:is(.OverlayPopupBody, ._68Ebf3RFJvI-))) {
+  background: radial-gradient(120% 90% at 0 0, #1b2a4d, transparent 60%), radial-gradient(90% 80% at 100% 100%, #2b2050, transparent 60%), #14151c !important;
+}

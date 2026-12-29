@@ -1,0 +1,6 @@
+/* Main window. Steam already gives it an alpha channel on Linux, so transparent here really is see-through. */
+@import url("./recolor.css");
+@import url("./glass.css");
+
+html, html body { background: transparent !important; }
+html .ForceOpaqueBackground { background: var(--lg-tint) !important; }

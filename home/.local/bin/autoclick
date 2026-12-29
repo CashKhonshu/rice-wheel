@@ -1,0 +1,56 @@
+#!/usr/bin/python3
+"""Autoclicker helper. Idles until ~/.config/hypr/autoclick.lua writes to its pipe:
+1 = trigger pressed, 0 = trigger released, s = settings changed.
+Settings come from ~/.config/autoclick.json, written by the F6 window."""
+import fcntl, json, os, select, sys, time
+from evdev import UInput, ecodes as e
+
+cfg = {"hold": False, "output": e.BTN_LEFT, "cps": 10}
+try:
+    with open(os.path.expanduser("~/.config/autoclick.json")) as f:
+        cfg.update(json.load(f))
+except (OSError, ValueError) as err:
+    print("autoclick: using defaults:", err, file=sys.stderr)
+key, half = int(cfg["output"]), 0.5 / min(max(float(cfg["cps"]), 1), 50)
+
+pipe = os.environ["XDG_RUNTIME_DIR"] + "/autoclick"
+if not os.path.exists(pipe):
+    os.mkfifo(pipe, 0o600)
+fd = os.open(pipe, os.O_RDWR | os.O_NONBLOCK)
+try:
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    sys.exit()  # already running
+
+caps = {e.EV_KEY: [key]}
+if key >= e.BTN_LEFT:
+    caps[e.EV_REL] = [e.REL_X, e.REL_Y]  # without movement axes it does not count as a mouse
+dev = UInput(caps, name="autoclick")
+on = down = False
+due = 0.0
+
+
+def press(state):
+    global down
+    down = state
+    dev.write(e.EV_KEY, key, int(state))
+    dev.syn()
+
+
+while True:
+    wait = max(0, due - time.monotonic()) if on else None
+    if select.select([fd], [], [], wait)[0]:
+        for cmd in os.read(fd, 64).decode():
+            if cmd == "s":
+                dev.close()  # also releases a pressed key
+                os.execv(sys.argv[0], sys.argv)
+            if cmd == "1":
+                on = cfg["hold"] or not on
+                due = 0.0
+            elif cmd == "0" and cfg["hold"]:
+                on = False
+        if not on and down:
+            press(False)
+    else:
+        press(not down)
+        due = time.monotonic() + half

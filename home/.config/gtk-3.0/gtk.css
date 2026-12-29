@@ -1,0 +1,12 @@
+/* The shell writes its colours to dank-colors.css; the glass rules below stay on top. */
+@import url("dank-colors.css");
+
+window.background, dialog.background { background-color: rgba(22, 22, 26, .22); color: #fff; }
+headerbar, .titlebar, toolbar, actionbar, notebook > header, notebook > stack, stack, scrolledwindow, viewport, treeview.view, list, .view, .sidebar { background-color: transparent; background-image: none; }
+headerbar, .titlebar { border-color: rgba(255, 255, 255, .12); box-shadow: none; color: #fff; }
+row:selected, treeview.view:selected, .view:selected, menuitem:hover { background-color: #0a84ff; color: #fff; }
+menu, .menu, popover.background { background-color: rgba(34, 34, 40, .55); color: #fff; border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px; }
+button { background-image: none; background-color: rgba(255, 255, 255, .11); border-color: rgba(255, 255, 255, .14); border-radius: 12px; box-shadow: none; color: #fff; text-shadow: none; }
+button:hover { background-color: rgba(255, 255, 255, .18); }
+button.suggested-action, button:checked { background-color: #0a84ff; }
+entry { background-image: none; background-color: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .16); border-radius: 12px; color: #fff; }

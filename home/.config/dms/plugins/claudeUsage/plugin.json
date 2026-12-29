@@ -1,0 +1,12 @@
+{
+    "id": "claudeUsage",
+    "name": "Claude Usage",
+    "description": "Live Claude plan usage (5h session / weekly) and total Claude Code tokens",
+    "version": "1.0.0",
+    "author": "local",
+    "type": "desktop",
+    "capabilities": ["desktop-widget"],
+    "component": "./ClaudeUsage.qml",
+    "icon": "monitoring",
+    "requires_dms": ">=1.5.0"
+}

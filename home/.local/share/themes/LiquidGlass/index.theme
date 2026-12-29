@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=LiquidGlass
+Comment=Adwaita dark with a blue selection
+
+[X-GNOME-Metatheme]
+GtkTheme=LiquidGlass

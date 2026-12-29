@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""rice-theme [NAME]: switch the desktop look; without a name it goes to the next one.
+rice-theme list: every look as JSON, for the wheel. rice-theme sync: give Steam its theme once it is closed.
+A look is one file in ~/.local/share/rice-themes. To add one, copy a file there and change its "name" and "order".
+Only look settings are swapped. The look you leave is saved first, so your tweaks to it come back."""
+import fcntl, glob, json, os, re, subprocess, sys, tempfile, time
+H = os.path.expanduser("~"); STORE = f"{H}/.local/share/rice-themes"; STATE = ".local/state/rice-theme"; SESSION = ".local/state/dms/session.json"
+VESKTOP = ".config/vesktop/settings/quickCss.css"; STEAM = ".config/millennium/config.json"; OWED = ".local/state/rice-theme-steam"
+# lines a look adds at the end of these files; the rest of each file is left alone
+TAILS = {".config/hypr/hyprland.lua": r'^require\("[\w-]+"\) -- .* look, must stay last\n', ".config/kitty/kitty.conf": r"^# .* look, must stay last\ninclude .*\n",
+         VESKTOP: r"^/\* === [\s\S]*?=== end of .* === \*/\n"}
+REOPEN = {"dolphin": "Dolphin", "prism": "Prism"}  # open windows of these keep the old look
+
+def read(rel): return open(f"{H}/{rel}").read()
+def load(rel):  # None: that app is gone or its file is broken, so it is skipped
+    try: return json.loads(read(rel)) if rel.endswith(".json") else read(rel)
+    except (OSError, ValueError): return None
+def run(*cmd): return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+def is_open(app): return run("pgrep", "-x", app).returncode == 0
+def ini(text):  # {"section\nkey": value}
+    out, sec = {}, ""
+    for l in text.splitlines():
+        if m := re.match(r"\[(.*)\]\s*$", l): sec = m[1]
+        elif (m := re.match(r"([^#;=\s][^=]*?)\s*=\s*(.*)$", l)): out[f"{sec}\n{m[1]}"] = m[2]
+    return out
+def ini_set(text, changes):  # value None removes the key
+    lines, sec, left = [], "", dict(changes)
+    def flush():
+        add = [k for k in left if k.split("\n")[0] == sec and left[k] is not None]
+        while add and lines and not lines[-1].strip(): lines.pop()
+        lines.extend(f"{k.split(chr(10))[1]}={left.pop(k)}" for k in add)
+        if add: lines.append("")
+    for l in text.splitlines():
+        if m := re.match(r"\[(.*)\]\s*$", l): flush(); sec = m[1]
+        elif (m := re.match(r"([^#;=\s][^=]*?)(\s*=\s*)", l)) and (k := f"{sec}\n{m[1]}") in left:
+            if (v := left.pop(k)) is None: continue
+            l = m[1] + m[2] + v
+        lines.append(l)
+    flush()
+    for s in dict.fromkeys(k.split("\n")[0] for k, v in left.items() if v is not None):
+        sec = s; lines += ["", f"[{s}]"]; flush()
+    return "\n".join(lines).rstrip("\n") + "\n"
+def walk(tree, path):  # a step is a key, a list position, or {"id": …} for the list item with that id
+    for p in path: tree = next(x for x in tree if x["id"] == p["id"]) if isinstance(p, dict) else tree[p]
+    return tree
+MISSING = (KeyError, IndexError, TypeError, StopIteration)
+def json_get(tree, path):
+    try: return {"path": path, "value": walk(tree, path)}
+    except MISSING: return {"path": path}
+def json_set(tree, item):
+    try: parent = walk(tree, item["path"][:-1])
+    except MISSING: return
+    if "value" in item: parent[item["path"][-1]] = item["value"]
+    elif isinstance(parent, dict): parent.pop(item["path"][-1], None)
+def json_text(rel, items):
+    tree = load(rel); [json_set(tree, i) for i in items]
+    return json.dumps(tree, indent=len(m[1]) if (m := re.search(r"\n( +)", read(rel))) else 2, ensure_ascii=False)
+def file_get(rel):
+    p = f"{H}/{rel}"
+    if os.path.islink(p): return {"link": os.readlink(p)}
+    return {"text": read(rel)} if os.path.exists(p) else {}
+def capture(look):  # the look as it is now; its own file lists what belongs to it
+    session, now = load(SESSION), {r: load(r) for part in ("json", "ini", "tails") for r in look[part]}
+    if os.path.exists(f"{H}/{OWED}"): now[STEAM] = None  # Steam still has the theme of an earlier look
+    return look | {"light": session.get("isLightMode", False), "wallpaper": session.get("wallpaperPath", ""),
+                   "json": {r: v if now[r] is None else [json_get(now[r], i["path"]) for i in v] for r, v in look["json"].items()},
+                   "ini": {r: v if now[r] is None else {k: ini(now[r]).get(k) for k in v} for r, v in look["ini"].items()},
+                   "tails": {r: v if now[r] is None else (m[0] if (m := re.search(TAILS[r], now[r], re.M)) else "") for r, v in look["tails"].items()},
+                   "files": {r: file_get(r) for r in look["files"]},
+                   "gsettings": {k: run("gsettings", "get", *k.split()).stdout.strip().strip("'") for k in look["gsettings"]}}
+def put(rel, text=None, link=None):
+    p = f"{H}/{rel}"; os.makedirs(os.path.dirname(p), exist_ok=True)
+    if rel == VESKTOP:  # Vesktop watches this very file and loses it when it is replaced
+        with open(p, "w") as f: return f.write(text)
+    fd, t = tempfile.mkstemp(dir=os.path.dirname(p)); os.close(fd)
+    if link is not None: os.unlink(t); os.symlink(link, t)
+    else:
+        with open(t, "w") as f: f.write(text)
+        os.chmod(t, os.stat(p).st_mode & 0o777 if os.path.exists(p) else 0o644)
+    os.replace(t, p)
+def apply(look):
+    out = {}  # work everything out before the first write, so an error cannot leave a half-switched desktop
+    for r, items in look["json"].items():
+        if r != STEAM and load(r) is not None: out[r] = json_text(r, items)
+    for r, v in look["ini"].items():
+        if (t := load(r)) is not None: out[r] = ini_set(t, v)
+    for r, tail in look["tails"].items():
+        if (t := load(r)) is not None: out[r] = re.sub(TAILS[r], "", t, flags=re.M).rstrip("\n") + "\n" + ("\n" + tail if tail else "")
+    for r, f in look["files"].items():
+        if f: put(r, **f)
+        elif os.path.lexists(f"{H}/{r}"): os.unlink(f"{H}/{r}")
+    for r, t in out.items(): put(r, t)
+def sync():  # Steam writes its settings back while it runs, so its theme waits in OWED until Steam is closed
+    while (items := load(OWED)) is not None:
+        if is_open("steam"): time.sleep(5); continue
+        if load(STEAM) is not None: put(STEAM, json_text(STEAM, json.loads(items)))
+        os.unlink(f"{H}/{OWED}")
+
+def main():
+    looks = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob(f"{STORE}/*.json")}
+    ids, now = sorted(looks, key=lambda i: (looks[i]["order"], i)), read(STATE).strip()
+    if sys.argv[1:] == ["sync"]: return sync()
+    if sys.argv[1:] == ["list"]:
+        return print(json.dumps([{"id": i, "active": i == now} | {k: looks[i][k] for k in ("name", "wallpaper", "light", "wheel")} for i in ids]))
+    new = sys.argv[1] if len(sys.argv) > 1 else ids[(ids.index(now) + 1) % len(ids)]
+    if new not in ids: sys.exit(__doc__)
+    if new == now: return print(f"{looks[now]['name']} is already on")
+    lock = open(f"{STORE}/lock", "w")
+    try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError: return
+    look = looks[new]
+    if now in ids: put(f".local/share/rice-themes/{now}.json", json.dumps(capture(looks[now]), indent=1, ensure_ascii=False))
+    apply(look); put(STATE, new + "\n")
+    for k, v in look["gsettings"].items(): run("gsettings", "set", *k.split(), v)
+    run("dms", "ipc", "call", "theme", "light" if look["light"] else "dark")
+    if look["wallpaper"]: run("dms", "ipc", "call", "wallpaper", "set", look["wallpaper"])
+    run("hyprctl", "reload"); run("pkill", "-USR1", "-x", "kitty"); run("pkill", "-USR2", "-x", "btop")  # both re-read their colours
+    if is_open("spotifast"): run("spotifast", "reload-themes")
+    waiting = os.path.exists(f"{H}/{OWED}"); put(OWED, json.dumps(look["json"].get(STEAM, [])))
+    if not is_open("steam"): sync()
+    elif not waiting: subprocess.Popen([sys.executable, __file__, "sync"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    old = [n for a, n in REOPEN.items() if is_open(a)] + (["Steam"] if is_open("steam") and look["json"].get(STEAM) != looks.get(now, look)["json"].get(STEAM) else [])
+    print(look["name"]); old and print("Reopen to update:", ", ".join(old))
+if __name__ == "__main__": main()

@@ -1,0 +1,225 @@
+/* Firefox in every look of the rice wheel. Firefox reads this file only when it starts, so all looks are in here and
+   the right one is picked live: Ultrawhite when the system is light, Liquid Glass when its GTK theme is on (its
+   selection colour is #0a84ff), the simple see-through rules of Legacy otherwise. */
+
+@property --rice { syntax: "<color>"; inherits: true; initial-value: #000; }
+:root { --rice: SelectedItem; }
+
+
+/* ================================ dark looks ================================ */
+@media (prefers-color-scheme: dark) {
+  #main-window { background: transparent !important; }
+
+  /* ---------------- Legacy ---------------- */
+  @container not style(--rice: #0a84ff) {
+    /*current tab*/
+    tab.tabbrowser-tab[selected="true"] stack.tab-stack vbox.tab-background {
+    background: #FFFFFF22 !important;
+    }
+
+    /*hover tab*/
+    tab.tabbrowser-tab:hover stack.tab-stack vbox.tab-background {
+    background: #FFFFFF22 !important;
+    }
+
+    /*tab selection*/
+    tab.tabbrowser-tab[pending="true"] {
+    color: #FFFFFFcc !important;
+    }
+
+    /*hibernated*/
+    tab.tabbrowser-tab stack.tab-stack vbox.tab-background {
+    background: transparent !important;
+    }
+
+    /*bookmarks*/
+    toolbar {
+    background: transparent !important;
+    }
+
+    /*idk*/
+    #nav-bar {
+    background: transparent  !important;
+    }
+
+    /*idk but keep*/
+    #navigator-toolbox {
+    background: transparent !important;
+    border: none !important;
+    }
+
+    /*urlbar*/
+    #urlbar-background {
+    background: #00000044 !important;
+    }
+
+    /*suggestions dropdown*/
+    #urlbar:is([open]) hbox#urlbar-background {
+    background: #42414D !important;
+    }
+
+    /*little contextual buttons at left of urlbar*/
+    #urlbar box#identity-box box {
+    background: inherit !important;
+    }
+    #urlbar box#identity-box box:hover {
+    background: #FFFFFF22 !important;
+    }
+    #urlbar box#identity-box box:active {
+    background: #FFFFFF44 !important;
+    }
+  }
+
+  /* ---------------- Liquid Glass ----------------
+     The blur and the lens come from Hyprland, so everything here only has to be see-through.
+     Written for the "Nova" design (Firefox 161). */
+  @container style(--rice: #0a84ff) {
+    #main-window > body {
+      --lg-tint: rgba(18, 18, 22, .12);
+      --lg-fill: rgba(255, 255, 255, .08);
+      --lg-fill-strong: rgba(255, 255, 255, .15);
+      --lg-rim: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 0 0 1px rgba(255, 255, 255, .13);
+      --lg-menu: rgba(26, 26, 31, .52);
+
+      --tabpanel-background-color: transparent !important;
+      --toolbox-background-color: transparent !important;
+      --toolbox-background-color-inactive: transparent !important;
+      --toolbar-background-color: transparent !important;
+      --toolbar-bgcolor: transparent !important;
+      --toolbox-text-color: #fff !important;
+      --toolbox-text-color-inactive: rgba(255, 255, 255, .78) !important;
+      --toolbar-text-color: #fff !important;
+      --toolbar-color: #fff !important;
+      --toolbarbutton-icon-fill: #fff !important;
+      --lwt-text-color: #fff !important;
+      --tab-selected-textcolor: #fff !important;
+      --tab-selected-bgcolor: var(--lg-fill-strong) !important;
+      --chrome-content-separator-color: transparent !important;
+      --tabs-navbar-separator-color: transparent !important;
+      --sidebar-background-color: transparent !important;
+      --sidebar-text-color: #fff !important;
+      --color-accent-primary: #0a84ff !important;
+      --focus-outline-color: #0a84ff !important;
+    }
+
+    /* one tint for the whole window, nothing stacked on top of it */
+    #main-window > body { background: var(--lg-tint) !important; }
+    #navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar, #titlebar, #browser, #sidebar-box, #sidebar-main,
+    #tabbrowser-tabbox, #tabbrowser-tabpanels, .browserSidebarContainer, .browserContainer, .browserStack {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    #navigator-toolbox, #sidebar-box, #sidebar-main { color: #fff !important; }
+
+    /* tabs: capsules */
+    .tab-background { border-radius: 999px !important; background: transparent !important; box-shadow: none !important; outline: none !important; }
+    .tabbrowser-tab:hover .tab-background { background: var(--lg-fill) !important; }
+    .tabbrowser-tab:is([selected], [multiselected]) .tab-background { background: var(--lg-fill-strong) !important; box-shadow: var(--lg-rim) !important; }
+    .tabbrowser-tab { color: rgba(255, 255, 255, .86) !important; }
+    .tabbrowser-tab[selected] { color: #fff !important; }
+
+    /* address bar: capsule */
+    #urlbar { color: #fff !important; }
+    .urlbar-background, #urlbar-background, #searchbar { background: var(--lg-fill) !important; border: none !important; border-radius: 999px !important; box-shadow: var(--lg-rim) !important; outline: none !important; }
+    #urlbar[focused]:not([open]) > .urlbar-background { box-shadow: var(--lg-rim), 0 0 0 2px #0a84ff !important; }
+    #urlbar[open] > .urlbar-background { background: rgba(26, 26, 31, .74) !important; border-radius: 22px !important; backdrop-filter: blur(28px) saturate(1.5); box-shadow: var(--lg-rim), 0 14px 40px rgba(0, 0, 0, .38) !important; }
+    .urlbarView-row[selected] > .urlbarView-row-inner { background: #0a84ff !important; border-radius: 13px !important; }
+    #identity-box > box, #urlbar .urlbar-page-action { background: transparent !important; border-radius: 999px !important; }
+
+    /* buttons: round */
+    .toolbarbutton-1 > .toolbarbutton-icon, .toolbarbutton-1 > .toolbarbutton-badge-stack { border-radius: 999px !important; }
+    .toolbarbutton-1:hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) { background: var(--lg-fill) !important; }
+
+    /* menus and panels */
+    menupopup, panel {
+      --panel-background-color: var(--lg-menu) !important;
+      --panel-background: var(--lg-menu) !important;
+      --panel-color: #fff !important;
+      --panel-text-color: #fff !important;
+      --panel-border-color: rgba(255, 255, 255, .20) !important;
+      --panel-border-radius: 18px !important;
+    }
+    menupopup > :is(menuitem, menu) { border-radius: 10px !important; margin-inline: 4px !important; }
+    menupopup > :is(menuitem, menu):where([_moz-menuactive]:not([disabled])) { background: #0a84ff !important; color: #fff !important; }
+
+    /* find bar and the link preview in the corner */
+    findbar { background: transparent !important; border: none !important; color: #fff !important; }
+    #statuspanel-label { background: var(--lg-menu) !important; color: #fff !important; border: none !important; border-radius: 999px !important; margin: 6px !important; padding: 4px 12px !important; }
+
+    /* web pages: see-through. 1 = solid. Full-screen video stays solid. */
+    :root:not([inDOMFullscreen]) #tabbrowser-tabpanels browser:not([blank], [pendingpaint]) { opacity: .84; }
+  }
+}
+
+
+/* ================================ Ultrawhite ================================ */
+@media (prefers-color-scheme: light) {
+  /* paper: one white sheet, no lines between the bars */
+  :root {
+    --uw-ink: #111113;
+    --uw-grey: #5a5a60;
+    --uw-fill: #f3f3f4;
+    --uw-fill-strong: #e9e9ec;
+
+    --tabpanel-background-color: #fff !important;
+    --toolbox-background-color: #fff !important;
+    --toolbox-background-color-inactive: #fff !important;
+    --toolbar-background-color: #fff !important;
+    --toolbar-bgcolor: #fff !important;
+    --toolbox-text-color: var(--uw-ink) !important;
+    --toolbox-text-color-inactive: var(--uw-grey) !important;
+    --toolbar-text-color: var(--uw-ink) !important;
+    --toolbar-color: var(--uw-ink) !important;
+    --toolbarbutton-icon-fill: var(--uw-ink) !important;
+    --lwt-text-color: var(--uw-ink) !important;
+    --tab-selected-textcolor: var(--uw-ink) !important;
+    --tab-selected-bgcolor: var(--uw-fill-strong) !important;
+    --chrome-content-separator-color: transparent !important;
+    --tabs-navbar-separator-color: transparent !important;
+    --sidebar-background-color: #fff !important;
+    --sidebar-text-color: var(--uw-ink) !important;
+    --color-accent-primary: var(--uw-ink) !important;
+    --link-color: var(--uw-ink) !important;
+    --focus-outline-color: var(--uw-ink) !important;
+  }
+  #main-window, #main-window > body, #navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar, #titlebar, #browser, #sidebar-box, #sidebar-main {
+    background: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .tab-background { border-radius: 999px !important; background: transparent !important; box-shadow: none !important; outline: none !important; }
+  .tabbrowser-tab:hover .tab-background { background: var(--uw-fill) !important; }
+  .tabbrowser-tab:is([selected], [multiselected]) .tab-background { background: var(--uw-fill-strong) !important; }
+  .tabbrowser-tab { color: var(--uw-grey) !important; }
+  .tabbrowser-tab[selected] { color: var(--uw-ink) !important; }
+
+  #urlbar { color: var(--uw-ink) !important; }
+  .urlbar-background, #urlbar-background, #searchbar { background: var(--uw-fill) !important; border: none !important; border-radius: 999px !important; box-shadow: none !important; outline: none !important; }
+  #urlbar[focused]:not([open]) > .urlbar-background { box-shadow: 0 0 0 2px var(--uw-ink) !important; }
+  #urlbar[open] > .urlbar-background { background: #fff !important; border-radius: 22px !important; box-shadow: 0 0 0 1px #ececef, 0 14px 40px rgba(26, 26, 34, .14) !important; }
+  .urlbarView-row[selected] > .urlbarView-row-inner { background: var(--uw-ink) !important; color: #fff !important; border-radius: 13px !important; }
+  .urlbarView-row[selected] :is(.urlbarView-title, .urlbarView-secondary, .urlbarView-url, .urlbarView-action) { color: #fff !important; }
+  #identity-box > box, #urlbar .urlbar-page-action { background: transparent !important; border-radius: 999px !important; }
+
+  .toolbarbutton-1 > .toolbarbutton-icon, .toolbarbutton-1 > .toolbarbutton-badge-stack { border-radius: 999px !important; }
+  .toolbarbutton-1:hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) { background: var(--uw-fill) !important; }
+
+  menupopup, panel {
+    --panel-background-color: #fff !important;
+    --panel-background: #fff !important;
+    --panel-color: var(--uw-ink) !important;
+    --panel-text-color: var(--uw-ink) !important;
+    --panel-border-color: #ececef !important;
+    --panel-border-radius: 18px !important;
+  }
+  menupopup > :is(menuitem, menu) { border-radius: 10px !important; margin-inline: 4px !important; }
+  menupopup > :is(menuitem, menu):where([_moz-menuactive]:not([disabled])) { background: var(--uw-ink) !important; color: #fff !important; }
+
+  treechildren::-moz-tree-row(selected) { background: var(--uw-ink) !important; }
+  treechildren::-moz-tree-cell-text(selected) { color: #fff !important; }
+
+  findbar { background: #fff !important; border: none !important; color: var(--uw-ink) !important; }
+  #statuspanel-label { background: var(--uw-ink) !important; color: #fff !important; border: none !important; border-radius: 999px !important; margin: 6px !important; padding: 4px 12px !important; }
+}

@@ -1,0 +1,257 @@
+diff --git a/PowerMenu.qml b/PowerMenu.qml
+index 4012494..05ad44d 100644
+--- a/PowerMenu.qml
++++ b/PowerMenu.qml
+@@ -57,8 +57,17 @@ PluginComponent {
+     property real speedMultiplier: !animationsEnabled ? 0 : (root.animationSpeed > 0 ? 100 / root.animationSpeed : 1.0)
+     property real shapeSpeedMultiplier: !animationsEnabled ? 0 : (root.shapeAnimationSpeed > 0 ? 100 / root.shapeAnimationSpeed : 1.0)
+     property real shapeRateMultiplier: !animationsEnabled ? 0 : (root.shapeAnimationSpeed > 0 ? root.shapeAnimationSpeed / 100 : 1.0)
+-    property real dimOpacity: root.dimOpacityVal / 100
+-    property real menuOpacity: root.menuOpacityVal / 100
++    property real dimOpacity: (Theme.isLightMode ? 0.4 : 1) * root.dimOpacityVal / 100
++    // ~/.local/bin/rice-theme writes the name of the look to this file.
++    readonly property bool glassTheme: themeState.text().trim() === "glass"
++    FileView {
++        id: themeState
++        path: Quickshell.env("HOME") + "/.local/state/rice-theme"
++        watchChanges: true
++        printErrors: false
++        onFileChanged: reload()
++    }
++    property real menuOpacity: Theme.isLightMode ? 1 : root.glassTheme ? 0.62 : root.menuOpacityVal / 100
+     property real tintIntensity: root.tintIntensityVal / 100
+ 
+     function syncFromPluginData() {
+@@ -112,10 +121,22 @@ PluginComponent {
+     function closeMenu() {
+         overlay.visible = false;
+     }
+-    function toggleMenu() {
++        function toggleMenu() {
+         overlay.visible ? root.closeMenu() : root.openMenu();
+     }
+ 
++    property bool keepHiddenOnExit: false
++    readonly property string hideScript: "@HOME@/.local/bin/dms-hide-windows.sh"
++
++    function setWindowsHidden(hide) {
++        if (hide) {
++            root.keepHiddenOnExit = false;
++            Quickshell.execDetached([root.hideScript, "hide"]);
++        } else if (!root.keepHiddenOnExit) {
++            Quickshell.execDetached([root.hideScript, "show"]);
++        }
++    }
++
+     // -------------------------------------------------------------------------
+     // 1. FULLSCREEN DIM BACKGROUND OVERLAY
+     // -------------------------------------------------------------------------
+@@ -163,6 +184,7 @@ PluginComponent {
+         id: overlay
+         visible: false
+         color: "transparent"
++	onVisibleChanged: root.setWindowsHidden(overlay.visible)
+ 
+         WlrLayershell.namespace: "dms:plugins:fullscreenPowerMenu:menu"
+         WlrLayershell.layer: WlrLayershell.Overlay
+@@ -213,11 +235,11 @@ PluginComponent {
+             MultiEffect {
+                 anchors.fill: menuCard
+                 source: menuCard
+-                shadowEnabled: true
++                shadowEnabled: !Theme.isLightMode // there is only room for it in the corners, where it shows on paper
+                 shadowVerticalOffset: 16
+                 shadowHorizontalOffset: 0
+                 shadowBlur: 1.0
+-                shadowColor: Qt.rgba(0, 0, 0, overlay.visible ? 0.55 : 0.0)
++                shadowColor: Qt.rgba(0, 0, 0, overlay.visible ? (Theme.isLightMode ? 0.18 : 0.55) : 0.0)
+                 Behavior on shadowColor {
+                     ColorAnimation {
+                         duration: 300 * root.speedMultiplier
+@@ -248,7 +270,7 @@ PluginComponent {
+                         // Subtle primary border
+                         return Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.25);
+                     }
+-                    return Qt.rgba(surface.r, surface.g, surface.b, 0.20);
++                    return root.glassTheme ? Qt.rgba(1, 1, 1, 0.35) : Qt.rgba(surface.r, surface.g, surface.b, 0.20);
+                 }
+                 Behavior on color {
+                     ColorAnimation {
+@@ -272,8 +294,8 @@ PluginComponent {
+                     property string visualOrientation: root.menuOrientation
+                     property bool isVerticalCalc: visualOrientation === "vertical" || (visualOrientation === "dynamic" && bgOverlay.height > bgOverlay.width)
+ 
+-                    columns: isVerticalCalc ? 1 : 6
+-                    rows: isVerticalCalc ? 6 : 1
++                    columns: isVerticalCalc ? 1 : 7
++                    rows: isVerticalCalc ? 7 : 1
+ 
+                     PowerButton {
+                         id: lockBtn
+@@ -305,13 +327,28 @@ PluginComponent {
+                         isVerticalFlow: mainRow.isVerticalCalc
+                         buttonId: "dms"
+                         label: "Restart DMS"
+-                        iconImageSource: "file:///usr/share/icons/hicolor/scalable/apps/com.danklinux.dms.svg"
++                        iconImageSource: "file://@HOME@/.local/share/dms-icons/restart-dms.svg"
+                         shortcutKey: "D"
+                         accentColor: "#FDE047"
+                         bgColor: Qt.rgba(0.99, 0.88, 0.28, 0.2)
+                         onActivated: runCmd(dmsRestartProc, "dmsRestartCommand", "dms restart")
+                     }
+ 
++                    PowerButton {
++                        id: themeBtn
++                        isVerticalFlow: mainRow.isVerticalCalc
++                        buttonId: "theme"
++                        label: "Switch Rice"
++                        iconCode: "palette"
++                        shortcutKey: "T"
++                        accentColor: "#67E8F9"
++                        bgColor: Qt.rgba(0.13, 0.83, 0.93, 0.2)
++                        onActivated: {
++                            root.closeMenu();
++                            Quickshell.execDetached(["sh", "-c", "qs ipc -c rice-wheel call wheel toggle || qs -c rice-wheel"]);
++                        }
++                    }
++
+                     PowerButton {
+                         id: restartBtn
+                         isVerticalFlow: mainRow.isVerticalCalc
+@@ -321,7 +358,10 @@ PluginComponent {
+                         shortcutKey: "R"
+                         accentColor: "#86EFAC"
+                         bgColor: Qt.rgba(0.13, 0.77, 0.36, 0.2)
+-                        onActivated: runCmd(rebootProc, "rebootCommand", "systemctl reboot")
++                        onActivated: {
++                            root.keepHiddenOnExit = true;
++                            runCmd(rebootProc, "rebootCommand", "systemctl reboot");
++                        }
+                     }
+ 
+                     PowerButton {
+@@ -334,6 +374,7 @@ PluginComponent {
+                         accentColor: "#FDBA74"
+                         bgColor: Qt.rgba(0.97, 0.58, 0.11, 0.2)
+                         onActivated: {
++			    root.keepHiddenOnExit = true;
+                             if (pluginData && pluginData.logoutCommand && pluginData.logoutCommand.trim() !== "") {
+                                 runCmd(logoutProc, "logoutCommand", pluginData.logoutCommand);
+                             } else {
+@@ -354,7 +395,10 @@ PluginComponent {
+                         isPrimary: true
+                         accentColor: "#FCA5A5"
+                         bgColor: Qt.rgba(0.94, 0.26, 0.26, 0.2)
+-                        onActivated: runCmd(shutdownProc, "shutdownCommand", "systemctl poweroff")
++                        onActivated: {
++                            root.keepHiddenOnExit = true;
++                            runCmd(shutdownProc, "shutdownCommand", "systemctl poweroff");
++                        }
+                     }
+                 }
+             }
+@@ -371,6 +415,8 @@ PluginComponent {
+                     sleepBtn.activated();
+                 else if (event.key === Qt.Key_D)
+                     dmsBtn.activated();
++                else if (event.key === Qt.Key_T)
++                    themeBtn.activated();
+                 else if (event.key === Qt.Key_R)
+                     restartBtn.activated();
+                 else if (event.key === Qt.Key_X)
+@@ -423,6 +469,10 @@ PluginComponent {
+ 
+         property bool applyLightModeFix: Theme.isLightMode && root.menuOpacity > 0.5
+ 
++        // on paper: black on light grey, the button under the pointer turns black, orange only for the power button
++        readonly property color fill: isPrimary ? "#FF4F18" : "#111113"
++        readonly property color ink: ma.containsMouse ? "#FFFFFF" : fill
++
+         signal activated
+ 
+         implicitWidth: 140
+@@ -487,9 +537,9 @@ PluginComponent {
+                 }
+             }
+ 
+-            property color paintColor: (isPrimary || applyLightModeFix) ? (ma.containsMouse ? Qt.rgba(bgColor.r, bgColor.g, bgColor.b, bgColor.a + 0.2) : bgColor) : (ma.containsMouse ? bgColor : Qt.rgba(1, 1, 1, 0.05))
++            property color paintColor: applyLightModeFix ? (ma.containsMouse ? fill : "#F4F4F6") : isPrimary ? (ma.containsMouse ? Qt.rgba(bgColor.r, bgColor.g, bgColor.b, bgColor.a + 0.2) : bgColor) : (ma.containsMouse ? bgColor : Qt.rgba(1, 1, 1, 0.05))
+ 
+-            property color paintBorder: isPrimary ? Qt.rgba(0.94, 0.26, 0.26, 0.3) : ((ma.containsMouse || applyLightModeFix) ? Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.3) : Qt.rgba(1, 1, 1, 0.1))
++            property color paintBorder: applyLightModeFix ? "transparent" : isPrimary ? Qt.rgba(0.94, 0.26, 0.26, 0.3) : (ma.containsMouse ? Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.3) : Qt.rgba(1, 1, 1, 0.1))
+ 
+             Behavior on paintColor {
+                 ColorAnimation {
+@@ -551,7 +601,7 @@ PluginComponent {
+                         height: 56
+                         radius: width / 2
+                         visible: !ma.containsMouse
+-                        color: isPrimary ? Qt.rgba(0.94, 0.26, 0.26, 0.3) : (applyLightModeFix ? Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.3) : Qt.rgba(1, 1, 1, 0.1))
++                        color: applyLightModeFix ? "#FFFFFF" : isPrimary ? Qt.rgba(0.94, 0.26, 0.26, 0.3) : Qt.rgba(1, 1, 1, 0.1)
+                     }
+ 
+                     DLoadingIndicator {
+@@ -560,7 +610,7 @@ PluginComponent {
+                         size: 94
+                         visible: ma.containsMouse
+                         running: ma.containsMouse
+-                        color: isPrimary ? Qt.rgba(0.94, 0.26, 0.26, 0.4) : (applyLightModeFix ? Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.4) : Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.3))
++                        color: applyLightModeFix ? Qt.rgba(1, 1, 1, 0.16) : isPrimary ? Qt.rgba(0.94, 0.26, 0.26, 0.4) : Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.3)
+ 
+                         // Adjust DLoadingIndicator internal elapsed rate dynamically based on shapeAnimationSpeed
+                         FrameAnimation {
+@@ -604,7 +654,7 @@ PluginComponent {
+                             anchors.centerIn: parent
+                             name: iconCode
+                             size: 36
+-                            color: applyLightModeFix ? "black" : (ma.containsMouse ? accentColor : (isPrimary ? Qt.rgba(1, 0.7, 0.7, 1) : Qt.rgba(1, 1, 1, 0.9)))
++                            color: applyLightModeFix ? ink : (ma.containsMouse ? accentColor : (isPrimary ? Qt.rgba(1, 0.7, 0.7, 1) : Qt.rgba(1, 1, 1, 0.9)))
+                             Behavior on color {
+                                 ColorAnimation {
+                                     duration: 150 * root.speedMultiplier
+@@ -625,7 +675,7 @@ PluginComponent {
+                             anchors.fill: urlIconSrc
+                             source: urlIconSrc
+                             colorization: 1.0
+-                            colorizationColor: applyLightModeFix ? "black" : (ma.containsMouse ? accentColor : (isPrimary ? Qt.rgba(1, 0.7, 0.7, 1) : Qt.rgba(1, 1, 1, 0.9)))
++                            colorizationColor: applyLightModeFix ? ink : (ma.containsMouse ? accentColor : (isPrimary ? Qt.rgba(1, 0.7, 0.7, 1) : Qt.rgba(1, 1, 1, 0.9)))
+                             Behavior on colorizationColor {
+                                 ColorAnimation {
+                                     duration: 150 * root.speedMultiplier
+@@ -690,7 +740,7 @@ PluginComponent {
+                         id: labelText
+                         anchors.centerIn: parent
+                         text: label
+-                        color: applyLightModeFix ? "black" : (ma.containsMouse ? "white" : (isPrimary ? Qt.rgba(1, 0.8, 0.8, 1) : Qt.rgba(1, 1, 1, 0.7)))
++                        color: applyLightModeFix ? ink : (ma.containsMouse ? "white" : (isPrimary ? Qt.rgba(1, 0.8, 0.8, 1) : Qt.rgba(1, 1, 1, 0.7)))
+                         font.pixelSize: Theme.fontSizeMedium
+                         font.weight: Font.Medium
+                         Behavior on color {
+@@ -706,8 +756,8 @@ PluginComponent {
+                     width: 22
+                     height: 22
+                     radius: Theme.cornerRadiusSmall || (Theme.cornerRadius / 2)
+-                    color: (ma.containsMouse || applyLightModeFix) ? Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.2) : (isPrimary ? Qt.rgba(1, 0.8, 0.8, 0.1) : Qt.rgba(1, 1, 1, 0.05))
+-                    border.color: (ma.containsMouse || applyLightModeFix) ? Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.5) : (isPrimary ? Qt.rgba(1, 0.8, 0.8, 0.3) : Qt.rgba(1, 1, 1, 0.15))
++                    color: applyLightModeFix ? Qt.rgba(1, 1, 1, ma.containsMouse ? 0.16 : 1) : ma.containsMouse ? Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.2) : (isPrimary ? Qt.rgba(1, 0.8, 0.8, 0.1) : Qt.rgba(1, 1, 1, 0.05))
++                    border.color: applyLightModeFix ? "transparent" : ma.containsMouse ? Qt.rgba(accentColor.r, accentColor.g, accentColor.b, 0.5) : (isPrimary ? Qt.rgba(1, 0.8, 0.8, 0.3) : Qt.rgba(1, 1, 1, 0.15))
+                     border.width: 1
+                     Behavior on color {
+                         ColorAnimation {
+@@ -722,7 +772,7 @@ PluginComponent {
+                     StyledText {
+                         anchors.centerIn: parent
+                         text: shortcutKey
+-                        color: applyLightModeFix ? "black" : (ma.containsMouse ? accentColor : (isPrimary ? Qt.rgba(1, 0.8, 0.8, 0.9) : Qt.rgba(1, 1, 1, 0.4)))
++                        color: applyLightModeFix ? ink : (ma.containsMouse ? accentColor : (isPrimary ? Qt.rgba(1, 0.8, 0.8, 0.9) : Qt.rgba(1, 1, 1, 0.4)))
+                         font.pixelSize: Theme.fontSizeSmall
+                         font.weight: Font.Bold
+                         Behavior on color {
+@@ -745,6 +795,7 @@ PluginComponent {
+     }
+ 
+     Component.onCompleted: {
++	Quickshell.execDetached([root.hideScript, "show"]);
+         console.info("fullscreenPowerMenu: daemon loaded — use 'dms ipc call fullscreenPowerMenu toggle' to open");
+     }
+ }

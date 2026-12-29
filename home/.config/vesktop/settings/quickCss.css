@@ -1,0 +1,166 @@
+:root,
+.theme-dark,
+.theme-light {
+    --app-bg: transparent !important;
+    --main-color: transparent !important;
+    --main-alt: transparent !important;
+    --server-color: transparent !important;
+    --chat-color: transparent !important;
+    --sidebar-panel-color: transparent !important;
+    --message-color: rgba(30, 32, 38, 0) !important;
+    --message-color-alt: rgba(30, 32, 38, 0.6) !important;
+    --message-color-hover: rgba(40, 43, 50, 0.7) !important;
+    --attachment-color: rgba(20, 21, 25, 0.65) !important;
+    --main-textarea-color: rgba(30, 32, 38, 0.6) !important;
+    --main-textarea-color-alt: rgba(30, 32, 38, 0.6) !important;
+    [class*="voiceCallWrapper_"],
+    [class*="callContainer_"],
+    [class*="videoWrapper_"],
+    [class*="wrapper_"][class*="call"],
+    [class*="callContainer_"] > div,
+    [class*="videoGrid_"],
+    [class*="gridContainer_"],
+    [class*="stage_"],
+    [class*="stageWrapper_"] {
+        background: transparent !important;
+        background-color: transparent !important;
+    }
+
+    [class*="tile_"][class*="Tile"],
+    [class*="tileChild_"],
+    [class*="callTile_"] {
+        background-color: rgba(30, 32, 38, 0.45) !important;
+    }
+
+    .user-profile-sidebar {
+        --profile-gradient-primary-color: transparent !important;
+        --profile-gradient-secondary-color: transparent !important;
+        --profile-gradient-overlay-color: transparent !important;
+        --profile-gradient-modal-background-color: transparent !important;
+        background: transparent !important;
+        background-image: none !important;
+    }
+
+    .user-profile-sidebar > [class*="inner_"],
+    .user-profile-sidebar > [class*="inner_"] > [class*="scrollerBase_"],
+    .user-profile-sidebar > [class*="inner_"] > [class*="redesignFooter_"],
+    .user-profile-sidebar > [class*="inner_"]::before,
+    .user-profile-sidebar > [class*="inner_"]::after,
+    .user-profile-sidebar > [class*="inner_"] > [class*="redesignFooter_"]::before,
+    .user-profile-sidebar > [class*="inner_"] > [class*="redesignFooter_"]::after {
+        background: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
+    }
+
+    aside[class*="aside_"] {
+        background: transparent !important;
+    }
+
+    .user-profile-sidebar {
+        border: 2px solid rgba(255, 255, 255, 0.169) !important;
+        border-radius: 20px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    [class*="typing_"][class*="base_"],
+[class*="typing_"][class*="inTextChannel_"],
+[class*="typing_"][class*="base_"]::before,
+[class*="typing_"][class*="base_"]::after,
+[class*="typingDots_"],
+[class*="cooldownWrapper_"],
+[class*="cooldownText_"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+form:has([class*="typing_"][class*="base_"]),
+form:has([class*="typing_"][class*="base_"])::before,
+form:has([class*="typing_"][class*="base_"])::after {
+    background: transparent !important;
+    background-image: none !important;
+}
+}
+
+html,
+body,
+#app-mount {
+    background: transparent !important;
+}
+
+/* === iOS Liquid Glass (added 2026-12-29) === */
+:root, .theme-dark, .theme-light {
+    --accent-hue: 211 !important;
+    --accent-saturation: 100% !important;
+    --accent-lightness: 61% !important;
+    --message-radius: 20px !important;
+    --media-radius: 16px !important;
+    --card-radius: 14px !important;
+    --card-radius-big: 22px !important;
+    --popout-radius: 16px !important;
+    --popout-radius-big: 24px !important;
+    --tooltip-radius: 12px !important;
+}
+.theme-dark {
+    /* white text; the theme would tint it with the accent colour */
+    --header-primary: #fff !important;
+    --text-primary: #fff !important;
+    --text-strong: #fff !important;
+    --text-normal: rgba(255, 255, 255, .95) !important;
+    --input-text-color: #fff !important;
+    --card-header-text-color: #fff !important;
+    --menu-item-text-color: rgba(255, 255, 255, .95) !important;
+    --icon-strong: #fff !important;
+    --header-secondary: rgba(255, 255, 255, .84) !important;
+    --text-subtle: rgba(255, 255, 255, .84) !important;
+    --interactive-text-default: rgba(255, 255, 255, .84) !important;
+    --icon-subtle: rgba(255, 255, 255, .84) !important;
+    --text-tertiary: rgba(255, 255, 255, .74) !important;
+    --text-muted: rgba(255, 255, 255, .68) !important;
+    --channels-default: rgba(255, 255, 255, .80) !important;
+    --channel-icon: rgba(255, 255, 255, .74) !important;
+    --icon-secondary: rgba(255, 255, 255, .78) !important;
+    --icon-tertiary: rgba(255, 255, 255, .74) !important;
+    --icon-muted: rgba(255, 255, 255, .62) !important;
+    --input-placeholder-color: rgba(255, 255, 255, .62) !important;
+    --interactive-muted: rgba(255, 255, 255, .42) !important;
+
+    /* clear glass instead of dark blue boxes */
+    --message-color-alt: rgba(255, 255, 255, .08) !important;
+    --message-color-hover: rgba(255, 255, 255, .12) !important;
+    --attachment-color: rgba(255, 255, 255, .07) !important;
+    --main-textarea-color: rgba(255, 255, 255, .08) !important;
+    --main-textarea-color-alt: rgba(255, 255, 255, .08) !important;
+    --main-textarea-inner-color: transparent !important;
+    --main-textarea-border: rgba(255, 255, 255, .22) !important;
+    --input-color: rgba(255, 255, 255, .08) !important;
+    --input-color-alt: rgba(255, 255, 255, .12) !important;
+    --input-pill-color: rgba(255, 255, 255, .16) !important;
+    --input-border-color: rgba(255, 255, 255, .22) !important;
+    --card-color-filled: rgba(255, 255, 255, .08) !important;
+    --card-color-hover: rgba(255, 255, 255, .13) !important;
+    --card-color-active: rgba(255, 255, 255, .18) !important;
+    --card-color-alt: rgba(255, 255, 255, .08) !important;
+    --card-color-alt-hover: rgba(255, 255, 255, .13) !important;
+    --card-border-color: rgba(255, 255, 255, .16) !important;
+    --card-button-color: rgba(255, 255, 255, .12) !important;
+    --card-button-color-hover: rgba(255, 255, 255, .20) !important;
+    --activity-card-color: rgba(255, 255, 255, .08) !important;
+    --activity-card-color--hover: rgba(255, 255, 255, .13) !important;
+    --activity-card-color--inset: rgba(255, 255, 255, .06) !important;
+    /* pop-ups sit on top of text inside the same window, so they stay darker */
+    --popout-color: rgba(28, 28, 33, .90) !important;
+    --popout-color-alt: rgba(40, 40, 46, .90) !important;
+    --tooltip-color: rgba(28, 28, 33, .92) !important;
+    --tooltip-text-color: #fff !important;
+}
+#app-mount [class^="menu_"], #app-mount [class*="autocomplete_"] {
+    background: rgba(28, 28, 33, .62) !important;
+    backdrop-filter: blur(28px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, .18) !important;
+    border-radius: 16px !important;
+}
+/* === end of iOS Liquid Glass === */

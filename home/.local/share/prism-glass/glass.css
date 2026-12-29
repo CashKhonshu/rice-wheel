@@ -1,0 +1,53 @@
+/* Liquid glass for Prism. Edit and restart Prism to apply.
+   --g-fill is how solid the glass is: lower = clearer, higher = easier to read. */
+:root {
+  --g-rgb: 14 16 24;
+  --g-fill: .66;
+  --g-text-2: #d3d7e4;
+  --g-text-3: #bcc1d2;
+  --g-edge: inset 0 1px 0 #ffffff6b, inset 1px 0 0 #ffffff24, inset -1px 0 0 #ffffff14,
+            inset 0 -1px 0 #ffffff30, inset 0 14px 28px -16px #ffffff38, inset 0 -18px 30px -22px #ffffff24;
+  --g-sheen: linear-gradient(155deg, #ffffff1f 0%, #ffffff08 24%, #fff0 52%, #ffffff0d 100%);
+}
+:root[data-theme=light] { /* Ultrawhite: solid paper */
+  --g-rgb: 255 255 255;
+  --g-fill: 1;
+  --g-text-2: #3a3a40;
+  --g-text-3: #6b6b72;
+  --g-edge: 0 0 0 1px #ececef;
+  --g-sheen: none;
+}
+
+/* Panels let the desktop through */
+:root, :root[data-theme] {
+  --surface-base: rgb(var(--g-rgb) / .3) !important;
+  --surface-raised: rgb(var(--g-rgb) / .34) !important;
+  --surface-sunken: rgb(var(--g-rgb) / .3) !important;
+  --text-secondary: var(--g-text-2) !important;
+  --text-tertiary: var(--g-text-3) !important;
+  --glass-tint: rgb(var(--g-rgb) / var(--g-fill)) !important;
+  --glass-tint-subtle: rgb(var(--g-rgb) / .3) !important;
+}
+.win.canvas { background: rgb(var(--g-rgb) / .12) !important; }
+:root[data-theme=light] .win.canvas { background: #fff !important; }
+.sheet { background: var(--g-sheen), rgb(var(--g-rgb) / var(--g-fill)) !important; }
+.sheet, .sidebar { box-shadow: var(--g-edge), 0 10px 30px -12px #00000080 !important; }
+.sidebar { background-image: var(--g-sheen) !important; }
+
+/* Dialogs. WebKitGTK does not blur behind dialogs, so blur the page under them instead */
+body:has(.modal-scrim) .win { filter: blur(12px) saturate(1.3) !important; }
+.modal.glass-strong { --_tint: rgb(var(--g-rgb) / .62) !important; }
+.wframe.glass-strong { --_tint: rgb(var(--g-rgb) / .8) !important; }
+.modal.glass-strong, .wframe.glass-strong { background-image: var(--g-sheen) !important; }
+.modal, .menu { box-shadow: var(--g-edge), var(--shadow-4) !important; }
+
+/* Rows scroll under the table header, so it frosts them */
+.thead {
+  background: rgb(var(--g-rgb) / .4) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+}
+
+/* These float over text, so they stay nearly solid */
+.row-actions, .cpick, .menu, .toast { background-color: rgb(var(--g-rgb) / .92) !important; }
+.sw-saved__remove { background: rgb(var(--g-rgb)) !important; }

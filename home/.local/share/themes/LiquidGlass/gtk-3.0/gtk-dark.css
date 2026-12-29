@@ -1,0 +1,4 @@
+/* Adwaita dark with a blue selection. Firefox reads the name of the look from that blue (see userChrome.css). */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@define-color theme_selected_bg_color #0a84ff;
+selection, *:selected { background-color: #0a84ff; }

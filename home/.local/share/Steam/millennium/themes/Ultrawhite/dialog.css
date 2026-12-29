@@ -1,0 +1,8 @@
+/* Settings, dialogs, friends and chat */
+@import url("./recolor.css");
+@import url("./shapes.css");
+@import url("./white.css");
+
+html, html body { background: transparent; }
+/* not the panels of the in-game overlay: a solid base there would cover the game */
+html:not(:has(> body:is(.OverlayPopupBody, ._68Ebf3RFJvI-))) { background: #fff !important; }

@@ -1,0 +1,23 @@
+{
+  "id": "liquidGlass",
+  "name": "Liquid Glass",
+  "version": "1.0.0",
+  "author": "local",
+  "description": "iOS system colours for see-through surfaces",
+  "dark": {
+    "primary": "#0A84FF", "primaryText": "#FFFFFF", "primaryContainer": "#0A4C91",
+    "secondary": "#64D2FF", "tertiary": "#BF5AF2",
+    "surface": "#16161A", "surfaceText": "#FFFFFF", "surfaceVariant": "#3A3A3E", "surfaceVariantText": "#D6D6DE",
+    "surfaceTint": "#0A84FF", "background": "#0B0B0E", "backgroundText": "#FFFFFF", "outline": "#9A9AA2",
+    "surfaceContainer": "#1C1C20", "surfaceContainerHigh": "#2C2C31", "surfaceContainerHighest": "#3A3A40",
+    "error": "#FF453A", "warning": "#FF9F0A", "info": "#64D2FF", "success": "#30D158"
+  },
+  "light": {
+    "primary": "#007AFF", "primaryText": "#FFFFFF", "primaryContainer": "#CFE4FF",
+    "secondary": "#0086B3", "tertiary": "#AF52DE",
+    "surface": "#F7F7FA", "surfaceText": "#000000", "surfaceVariant": "#DCDCE2", "surfaceVariantText": "#3C3C43",
+    "surfaceTint": "#007AFF", "background": "#F2F2F7", "backgroundText": "#000000", "outline": "#75757C",
+    "surfaceContainer": "#EFEFF4", "surfaceContainerHigh": "#E5E5EA", "surfaceContainerHighest": "#D9D9DF",
+    "error": "#D70015", "warning": "#C93400", "info": "#0071A4", "success": "#248A3D"
+  }
+}

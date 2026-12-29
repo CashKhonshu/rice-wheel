@@ -1,0 +1,6 @@
+/* Main window */
+@import url("./recolor.css");
+@import url("./shapes.css");
+@import url("./white.css");
+
+html, html body, html .ForceOpaqueBackground { background: #fff !important; }

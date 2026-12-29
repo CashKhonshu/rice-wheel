@@ -1,0 +1,10 @@
+[Unit]
+Description=Steam icon desktop-file generator
+
+[Service]
+ExecStart=@HOME@/.local/bin/steam-icon-daemon.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

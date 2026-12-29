@@ -1,0 +1,21 @@
+{
+  "modernClock": {
+    "enabled": true
+  },
+  "dankKDEConnect": {
+    "enabled": true
+  },
+  "fullscreenPowerMenu": {
+    "enabled": true,
+    "dimOpacity": 0,
+    "animationSpeed": 120,
+    "primaryTintEnabled": false,
+    "tintIntensity": 30,
+    "animationsEnabled": true,
+    "menuOpacity": 80,
+    "menuOrientation": "horizontal"
+  },
+  "claudeUsage": {
+    "enabled": true
+  }
+}

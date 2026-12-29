@@ -1,0 +1,23 @@
+{
+  "id": "ultrawhite",
+  "name": "Ultrawhite",
+  "version": "1.0.0",
+  "author": "local",
+  "description": "Pure white paper, black for what is active, one orange accent",
+  "dark": {
+    "primary": "#111111", "primaryText": "#FFFFFF", "primaryContainer": "#ECECEC",
+    "secondary": "#6B6B70", "tertiary": "#FF4F18",
+    "surface": "#FFFFFF", "surfaceText": "#111113", "surfaceVariant": "#F3F3F4", "surfaceVariantText": "#5A5A60",
+    "surfaceTint": "#FFFFFF", "background": "#FFFFFF", "backgroundText": "#111113", "outline": "#D9D9DC",
+    "surfaceContainer": "#FFFFFF", "surfaceContainerHigh": "#F6F6F7", "surfaceContainerHighest": "#EFEFF1",
+    "error": "#E5341D", "warning": "#D97700", "info": "#3B6FE0", "success": "#1E9E57"
+  },
+  "light": {
+    "primary": "#111111", "primaryText": "#FFFFFF", "primaryContainer": "#ECECEC",
+    "secondary": "#6B6B70", "tertiary": "#FF4F18",
+    "surface": "#FFFFFF", "surfaceText": "#111113", "surfaceVariant": "#F3F3F4", "surfaceVariantText": "#5A5A60",
+    "surfaceTint": "#FFFFFF", "background": "#FFFFFF", "backgroundText": "#111113", "outline": "#D9D9DC",
+    "surfaceContainer": "#FFFFFF", "surfaceContainerHigh": "#F6F6F7", "surfaceContainerHighest": "#EFEFF1",
+    "error": "#E5341D", "warning": "#D97700", "info": "#3B6FE0", "success": "#1E9E57"
+  }
+}

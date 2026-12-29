@@ -1,0 +1,30 @@
+/* Ultrawhite for Steam: white paper, black for whatever is active, orange for links and progress.
+   recolor.css and shapes.css are written by build.py; this file has the last word. */
+:root {
+  --lg-ink: #111113;
+  --lg-tint: #fff;
+  --lg-fill: #f3f3f4;
+  --lg-fill-strong: #e9e9ec;
+  --lg-rim: 0 0 transparent;
+  --lg-sheet: #fff;
+  --lg-accent: #111113;
+  color-scheme: light;
+}
+html, html body { color: var(--lg-ink); }
+
+/* icons that carry their white inside the drawing */
+html svg :is([fill="#fff" i], [fill="#ffffff" i], [fill="white" i]) { fill: currentColor; }
+html svg :is([stroke="#fff" i], [stroke="#ffffff" i], [stroke="white" i]) { stroke: currentColor; }
+
+/* white on black */
+::selection { color: #fff; }
+html :is(.ODPRTCMa5g0-.-RwMs73Mz64-, .ODPRTCMa5g0- .-RwMs73Mz64-) * { color: #fff !important; }
+html button.DialogButton.Primary { color: #fff !important; }
+html button.DialogButton.Primary:hover:not(.Disabled, [disabled]) { background: #2c2c30 !important; }
+html button.DialogButton:hover:not(.Primary, .Disabled, [disabled]) { background: #dedee2 !important; }
+
+/* paper lies on paper with a soft shadow */
+html .LeftListSizableContainer > .jsz9DAW75D8-, html .UpdatesContainer { background: #f8f8f9 !important; }
+html .LibraryItemBox { box-shadow: 0 8px 20px rgba(26, 26, 34, .14) !important; }
+html :is(.DialogDropDownMenu, .AppPortraitHover) { box-shadow: 0 0 0 1px #ececef, 0 14px 40px rgba(26, 26, 34, .14) !important; }
+html .FooterBlurImage { opacity: .18 !important; }

@@ -1,0 +1,1 @@
+-- key bindings from the shell's settings go here

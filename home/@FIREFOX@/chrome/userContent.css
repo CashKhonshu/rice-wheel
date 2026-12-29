@@ -1,0 +1,76 @@
+/* Liquid Glass inside the page area. Dark pages lose their background; all other
+   pages keep their own colours. userChrome.css makes the whole page area slightly see-through on top of that.
+   To leave a website alone, add  @-moz-document domain("example.com")  rules at the bottom. */
+
+/* Start pages of Ultrawhite */
+@media (prefers-color-scheme: light) {
+  @-moz-document url("about:newtab"), url("about:home"), url("about:blank"), url("about:privatebrowsing") {
+    :root, body { --background-color-canvas: #fff !important; --newtab-background-color: #fff !important; --newtab-background-color-secondary: #f5f5f6 !important; --newtab-text-primary-color: #111113 !important; }
+  }
+  @-moz-document regexp("moz-extension://.*/new_tab\\.html.*") {
+    :root { --background: #fff !important; --foreground: #111113 !important; --foreground50: rgba(17, 17, 19, .45) !important; --foreground75: rgba(17, 17, 19, .08) !important; }
+  }
+}
+
+@property --lg-scheme { syntax: "<color>"; inherits: true; initial-value: #fff; }
+
+/* ======== Liquid Glass ======== */
+@media (prefers-color-scheme: dark) {
+  /* start pages: Firefox's own and the Min Tab extension */
+  @-moz-document url("about:newtab"), url("about:home"), url("about:blank"), url("about:privatebrowsing") {
+    :root, html, body {
+      background: transparent !important; color-scheme: dark !important;
+      --background-color-canvas: transparent !important; --newtab-background-color: transparent !important; --newtab-background-color-secondary: rgba(255, 255, 255, .13) !important;
+      --newtab-text-primary-color: #fff !important; --newtab-contextual-text-primary-color: #fff !important; --newtab-contextual-text-secondary-color: rgba(255, 255, 255, .8) !important;
+    }
+    .wordmark { fill: #fff !important; }
+    .top-site-outer .title, .top-site-outer .title-label { color: #fff !important; text-shadow: none !important; }
+  }
+  @-moz-document regexp("moz-extension://.*/new_tab\\.html.*") {
+    :root { --background: transparent !important; --foreground: rgba(255, 255, 255, .92) !important; --foreground50: rgba(255, 255, 255, .38) !important; --foreground75: rgba(255, 255, 255, .10) !important; }
+  }
+
+  @-moz-document regexp("(https?|file)://.*") {
+    /* #000 on pages that say they are dark, #fff on all others */
+    :root { --lg-scheme: light-dark(#fff, #000); }
+    :root:is(.dark, .dark-mode, .dark-theme, .theme-dark, .tw-root--theme-dark, [dark], [theme="dark"], [data-theme="dark" i], [data-mode="dark"],
+      [data-color-mode="dark"], [data-color-mode="auto"], [data-color-scheme="dark"], [data-bs-theme="dark"], [style*="color-scheme: dark"]) {
+      --lg-scheme: #000; background: transparent !important;
+    }
+
+    /* white paper for light pages that set no background; any colour the page sets itself wins */
+    body { background-color: light-dark(#fff, transparent); }
+
+    @container style(--lg-scheme: #000) {
+      body, body > main, :is(#root, #app, #__next, #__nuxt, #page, #wrapper) { background-color: transparent !important; }
+      body { background-image: none !important; }
+    }
+  }
+
+  /* Sites that need a hand */
+  @-moz-document domain("youtube.com") {
+    html[dark] { --yt-spec-base-background: transparent !important; }
+    html[dark] ytd-app { background: transparent !important; }
+    html[dark] :is(#background.ytd-masthead, #guide-content.ytd-app, #chips-wrapper) { background: rgba(20, 20, 24, .62) !important; backdrop-filter: blur(24px) saturate(1.5); }
+  }
+  @-moz-document domain("reddit.com") {
+    :root.theme-dark :is(shreddit-app, shreddit-post, .main-container) { background-color: transparent !important; }
+    :root.theme-dark aside.bg-neutral-background-weak { background: rgba(255, 255, 255, .08) !important; }
+  }
+  @-moz-document domain("twitch.tv") {
+    :root.tw-root--theme-dark :is(body, .side-nav, .top-nav__menu, .channel-root__right-column) { background: rgba(20, 20, 24, .30) !important; }
+    :root.tw-root--theme-dark body { background: transparent !important; }
+  }
+  @-moz-document domain("duckduckgo.com") {
+    @media (prefers-color-scheme: dark) {
+      :root, body, .site-wrapper { background: transparent !important; }
+      #header_wrapper { background: rgba(20, 20, 24, .62) !important; backdrop-filter: blur(24px); }
+    }
+  }
+  @-moz-document domain("claude.ai") {
+    @media (prefers-color-scheme: dark) {
+      :root { --cds-page-bg: transparent !important; }
+      :is(body, .min-h-screen, .min-h-dvh, .h-screen, .h-dvh, .h-full):is(.bg-page, .bg-surface-0, .bg-surface-1) { background-color: transparent !important; }
+    }
+  }
+}

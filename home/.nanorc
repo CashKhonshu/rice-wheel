@@ -1,0 +1,12 @@
+# iOS Liquid Glass colours. No background colours, so the glass terminal shows through.
+include "/usr/share/nano/*.nanorc"
+set titlecolor bold,#fff,#08f
+set promptcolor #fff,#08f
+set statuscolor bold,#3d5
+set errorcolor bold,#fff,#f43
+set selectedcolor #fff,#06c
+set spotlightcolor #000,#fd0
+set numbercolor #889
+set keycolor bold,#5af
+set functioncolor #ccd
+set scrollercolor #08f

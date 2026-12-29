@@ -1,0 +1,15 @@
+{
+  "name": "Ultrawhite",
+  "author": "local",
+  "description": "White paper, black and one orange, to match the Ultrawhite look of the desktop.",
+  "version": "1.0.0",
+  "tags": ["Light", "Minimal"],
+  "Steam-WebKit": "webkit.css",
+  "Patches": [
+    { "MatchRegexString": "^(Steam|Steam Games List)$", "TargetCss": "main.css" },
+    { "MatchRegexString": ".ModalDialogPopup", "TargetCss": "dialog.css" },
+    { "MatchRegexString": ".friendsui-container", "TargetCss": "dialog.css" },
+    { "MatchRegexString": ".ContextMenuPopup", "TargetCss": "menu.css" },
+    { "MatchRegexString": ".DesktopToastContainer", "TargetCss": "menu.css" }
+  ]
+}

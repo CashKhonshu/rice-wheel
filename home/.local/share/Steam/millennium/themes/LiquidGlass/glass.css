@@ -1,0 +1,82 @@
+/* Liquid Glass for Steam: shapes and rims. Blur and lens come from Hyprland, so surfaces only have to be see-through.
+   recolor.css (written by build.py) turns Steam's own colours into glass. Values match the Firefox and Vesktop look.
+   Short ids like .OMX-rn-oGME- are Steam's own, for parts older Millennium versions have no name for. */
+
+:root {
+  --lg-tint: rgba(18, 18, 22, .24);
+  --lg-fill: rgba(255, 255, 255, .08);
+  --lg-fill-strong: rgba(255, 255, 255, .16);
+  --lg-rim: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 0 0 1px rgba(255, 255, 255, .13);
+  --lg-sheet: rgba(28, 28, 33, .86);
+  --lg-accent: #0a84ff;
+  color-scheme: dark;
+}
+::selection { background: var(--lg-accent); color: #fff; }
+::-webkit-scrollbar { width: 8px !important; height: 8px !important; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent !important; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22) !important; border: none !important; border-radius: 999px !important; }
+
+/* ---- top bar ---- */
+html .TopBar { box-shadow: none !important; }
+html .SuperNavBar { height: 40px !important; min-height: 40px !important; align-items: center; }
+html .SuperNav { gap: 4px; }
+html .SuperNav > .MenuWrapper:first-of-type { margin-inline-start: auto; }
+html .SuperNav > .MenuWrapper:last-of-type { margin-inline-end: auto; }
+html .SuperNav > .SuperNavMenu {
+  height: 30px !important; padding: 0 16px !important; border-radius: 999px;
+  display: flex; align-items: center; font-size: 14px !important; font-weight: 600 !important; text-transform: none !important;
+  transition: background-color .2s;
+}
+html .SuperNav > .SuperNavMenu > * { color: rgba(255, 255, 255, .86) !important; text-shadow: none !important; }
+html .SuperNav > .SuperNavMenu:hover { background: var(--lg-fill); }
+html .SuperNav > .SuperNavMenu._1CKlUMeUypQ- { background: var(--lg-fill-strong); box-shadow: var(--lg-rim); }
+html .SuperNav > .SuperNavMenu._1CKlUMeUypQ- > * { color: #fff !important; }
+html .SuperNav > .SuperNavMenu > *::after { display: none !important; }
+html .AccountMenu { border-radius: 999px !important; background: var(--lg-fill) !important; box-shadow: var(--lg-rim); overflow: hidden; }
+html .AccountMenu:hover { background: var(--lg-fill-strong) !important; }
+
+/* ---- game list ---- */
+html .LeftListSizableContainer > .jsz9DAW75D8- {
+  height: calc(100% - 8px); margin: 2px 2px 6px 8px; overflow: hidden;
+  border-radius: 18px; background: rgba(255, 255, 255, .06) !important; box-shadow: var(--lg-rim);
+}
+html .LibraryWindowDivider { background: transparent !important; }
+html :is(.GameListHomeAndSearch, .OMX-rn-oGME-) { height: auto; padding: 8px 8px 4px; box-shadow: none !important; }
+html :is(.HomeBox, .CollectionsButton, .YNaQwPd6Wdg-) .B9s47JCLQwQ- { border-radius: 10px; background-color: var(--lg-fill) !important; color: #fff; }
+html :is(.HomeBox, .CollectionsButton, .YNaQwPd6Wdg-) .B9s47JCLQwQ-:is(:hover, [aria-current="page"]) { background-color: var(--lg-fill-strong) !important; box-shadow: var(--lg-rim); }
+html .jMO7czlJARs- { margin: 6px 8px 10px !important; border-radius: 999px !important; background: var(--lg-fill) !important; box-shadow: var(--lg-rim); }
+html .-RwMs73Mz64- { border-radius: 9px; }
+html .-RwMs73Mz64-:hover { background: var(--lg-fill); }
+html :is(.ODPRTCMa5g0-.-RwMs73Mz64-, .ODPRTCMa5g0- .-RwMs73Mz64-) { background: var(--lg-accent) !important; box-shadow: none !important; }
+html :is(.ODPRTCMa5g0-.-RwMs73Mz64-, .ODPRTCMa5g0- .-RwMs73Mz64-) * { color: #fff !important; }
+
+/* ---- library home ---- */
+html :is(.LibraryHome, .AppDetailsTransitionGroup) { background: transparent !important; }  /* one tint for the window, nothing stacked on it */
+html .UpdatesContainer { margin: 4px 14px 0 12px; border-radius: 22px; background: rgba(255, 255, 255, .06) !important; box-shadow: var(--lg-rim); }
+html .PartnerEventRowCapsule img:first-child, html .EventCapsule { border-radius: 14px; }
+html .LibraryItemBox { border: none !important; border-radius: 14px !important; overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, .22) !important; }
+html .RecentGameFooter { color: #fff; }
+html .FooterBlurImage { opacity: .4 !important; }
+html .PlaytimeDetails { color: rgba(255, 255, 255, .9) !important; text-shadow: none !important; }
+
+/* ---- game page ---- */
+html .PlayButton { border-radius: 999px !important; }
+html ._9gONNZuvStI- .PlayButton { border-radius: 999px 0 0 999px !important; }
+html ._9bDYflwE-1c- { border-radius: 999px !important; background-color: var(--lg-fill) !important; box-shadow: var(--lg-rim); }
+html ._9bDYflwE-1c-:hover { background-color: var(--lg-fill-strong) !important; }
+
+/* ---- bottom bar ---- */
+html ._--1xTZwIX4E- { flex-basis: 44px !important; box-shadow: none !important; }
+html :is(.AddGameButton, .FriendsButton) { padding: 5px 14px !important; border-radius: 999px; background: var(--lg-fill); box-shadow: var(--lg-rim); }
+html :is(.AddGameButton, .FriendsButton):hover { background: var(--lg-fill-strong); }
+
+/* ---- controls, in every window ---- */
+html button.DialogButton { border-radius: 999px !important; background: var(--lg-fill-strong) !important; color: #fff !important; box-shadow: var(--lg-rim) !important; }
+html button.DialogButton:hover:not(.Disabled, [disabled]) { background: rgba(255, 255, 255, .24) !important; }
+html button.DialogButton.Primary { background: var(--lg-accent) !important; }
+html button.DialogButton.Primary:hover:not(.Disabled, [disabled]) { background: #409cff !important; }
+html button.DialogButton:is(.Disabled, [disabled]) { opacity: .45; }
+html .DialogInput, html .DialogDropDown { border-radius: 12px !important; }
+html .DialogDropDownMenu { border-radius: 14px; background: var(--lg-sheet) !important; backdrop-filter: blur(28px) saturate(1.5); box-shadow: var(--lg-rim), 0 14px 40px rgba(0, 0, 0, .38) !important; }
+html .AppPortraitHover { border-radius: 16px; box-shadow: var(--lg-rim), 0 14px 40px rgba(0, 0, 0, .38) !important; }
+html :focus-visible { outline-color: var(--lg-accent) !important; }

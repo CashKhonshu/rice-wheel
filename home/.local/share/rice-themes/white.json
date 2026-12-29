@@ -1,0 +1,986 @@
+{
+ "name": "Ultrawhite",
+ "order": 1,
+ "light": true,
+ "wheel": {
+  "hub": "#ffffff",
+  "ink": "#111113",
+  "accent": "#ff4f18",
+  "block": "#ffffff",
+  "text": "#111113"
+ },
+ "gsettings": {
+  "org.gnome.desktop.interface gtk-theme": "Adwaita"
+ },
+ "wallpaper": "@HOME@/Pictures/Wallpapers/ultrawhite.png",
+ "json": {
+  ".config/dms/settings.json": [
+   {
+    "path": [
+     "currentThemeName"
+    ],
+    "value": "custom"
+   },
+   {
+    "path": [
+     "currentThemeCategory"
+    ],
+    "value": "custom"
+   },
+   {
+    "path": [
+     "customThemeFile"
+    ],
+    "value": "@HOME@/.config/dms/themes/ultrawhite/theme.json"
+   },
+   {
+    "path": [
+     "springBounce"
+    ],
+    "value": 1
+   },
+   {
+    "path": [
+     "lockScreenInactiveColor"
+    ],
+    "value": "#F2F2F4"
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "innerPadding"
+    ],
+    "value": 4
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "transparency"
+    ],
+    "value": 1
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "widgetTransparency"
+    ],
+    "value": 1
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "widgetOutlineEnabled"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "widgetOutlineThickness"
+    ],
+    "value": 1
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "widgetOutlineOpacity"
+    ],
+    "value": 0.3
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "attachToScreenEdge"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "island"
+    ]
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandReserveThickness"
+    ],
+    "value": 36
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandCompactThickness"
+    ],
+    "value": 32
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandOuterGap"
+    ],
+    "value": 4
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "widgetFollowInterfaceStyle"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "widgetPadding"
+    ],
+    "value": 8
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandSatelliteGap"
+    ],
+    "value": 8
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandHoverOpenDelay"
+    ],
+    "value": 150
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandHomeLayout",
+     3,
+     "enabled"
+    ],
+    "value": true
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandPlacement"
+    ],
+    "value": "edge"
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandHoverCloseDelay"
+    ],
+    "value": 150
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "widgetOutlineColor"
+    ],
+    "value": "surfaceText"
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandPillShape"
+    ],
+    "value": true
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "islandExpandedOpacity"
+    ],
+    "value": 0.34
+   },
+   {
+    "path": [
+     "radiusStrength"
+    ],
+    "value": 78
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "iconSize"
+    ],
+    "value": 44
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "itemSpacing"
+    ],
+    "value": 4
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "margin"
+    ],
+    "value": 4
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "transparency"
+    ],
+    "value": 1
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "indicatorStyle"
+    ],
+    "value": "circle"
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "borderEnabled"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "borderColor"
+    ],
+    "value": "surfaceText"
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "borderOpacity"
+    ],
+    "value": 0.3
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "magnification"
+    ],
+    "value": true
+   },
+   {
+    "path": [
+     "dockConfigs",
+     0,
+     "magnificationScale"
+    ],
+    "value": 125
+   },
+   {
+    "path": [
+     "popupTransparency"
+    ],
+    "value": 1
+   },
+   {
+    "path": [
+     "foregroundLayerTransparency"
+    ],
+    "value": 1
+   },
+   {
+    "path": [
+     "blurStrength"
+    ],
+    "value": 30
+   },
+   {
+    "path": [
+     "blurBorderOpacity"
+    ],
+    "value": 0.3
+   },
+   {
+    "path": [
+     "blurForegroundLayers"
+    ],
+    "value": true
+   },
+   {
+    "path": [
+     "blurBorderCustomColor"
+    ],
+    "value": "#ffffff"
+   },
+   {
+    "path": [
+     "m3ElevationEnabled"
+    ],
+    "value": true
+   },
+   {
+    "path": [
+     "m3ElevationOpacity"
+    ],
+    "value": 16
+   },
+   {
+    "path": [
+     "hyprlandBlurVariant"
+    ],
+    "value": "kawase"
+   },
+   {
+    "path": [
+     "hyprlandBlurAcrylicClarity"
+    ],
+    "value": 0
+   },
+   {
+    "path": [
+     "hyprlandLayoutRadiusOverride"
+    ],
+    "value": 22
+   },
+   {
+    "path": [
+     "hyprlandLayoutGapsOverride"
+    ],
+    "value": 6
+   },
+   {
+    "path": [
+     "hyprlandLayoutGapsOutOverride"
+    ],
+    "value": 10
+   },
+   {
+    "path": [
+     "hyprlandLayoutBorderSize"
+    ],
+    "value": 0
+   },
+   {
+    "path": [
+     "iconThemeDark"
+    ],
+    "value": "Colloid-Light"
+   },
+   {
+    "path": [
+     "widgetBackgroundColor"
+    ],
+    "value": "default"
+   },
+   {
+    "path": [
+     "widgetBackgroundCustomColor"
+    ],
+    "value": "#ffffff"
+   },
+   {
+    "path": [
+     "widgetBackgroundCustomStrength"
+    ],
+    "value": 1
+   },
+   {
+    "path": [
+     "modalDarkenBackground"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "blurEnabled"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "blurBorderEnabled"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "frameEnabled"
+    ],
+    "value": true
+   },
+   {
+    "path": [
+     "frameMode"
+    ],
+    "value": "connected"
+   },
+   {
+    "path": [
+     "frameThickness"
+    ],
+    "value": 12
+   },
+   {
+    "path": [
+     "frameBarSize"
+    ],
+    "value": 50
+   },
+   {
+    "path": [
+     "frameRounding"
+    ],
+    "value": 28
+   },
+   {
+    "path": [
+     "frameBlurEnabled"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "frameCloseGaps"
+    ],
+    "value": false
+   },
+   {
+    "path": [
+     "m3ElevationIntensity"
+    ],
+    "value": 16
+   },
+   {
+    "path": [
+     "connectedFrameBarStyleBackups"
+    ]
+   },
+   {
+    "path": [
+     "hostSurfaceColor"
+    ],
+    "value": "custom"
+   },
+   {
+    "path": [
+     "hostSurfaceCustomColor"
+    ],
+    "value": "#FFFFFF"
+   },
+   {
+    "path": [
+     "cardSurfaceColor"
+    ],
+    "value": "custom"
+   },
+   {
+    "path": [
+     "cardSurfaceCustomColor"
+    ],
+    "value": "#F4F4F6"
+   },
+   {
+    "path": [
+     "chipSurfaceColor"
+    ],
+    "value": "custom"
+   },
+   {
+    "path": [
+     "chipSurfaceCustomColor"
+    ],
+    "value": "#ECECEF"
+   },
+   {
+    "path": [
+     "chipSurfaceNestedColor"
+    ],
+    "value": "custom"
+   },
+   {
+    "path": [
+     "chipSurfaceNestedCustomColor"
+    ],
+    "value": "#E4E4E8"
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "position"
+    ],
+    "value": 2
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "surfaceColor"
+    ],
+    "value": "custom"
+   },
+   {
+    "path": [
+     "barConfigs",
+     0,
+     "surfaceCustomColor"
+    ],
+    "value": "#FFFFFF"
+   },
+   {
+    "path": [
+     "barConfigs",
+     {
+      "id": "bar1774794971485"
+     },
+     "island"
+    ]
+   },
+   {
+    "path": [
+     "barConfigs",
+     {
+      "id": "dot1795550543065"
+     },
+     "island"
+    ]
+   },
+   {
+    "path": [
+     "desktopWidgetInstances",
+     {
+      "id": "dw_1794056710642_0ljqpsgms"
+     },
+     "enabled"
+    ],
+    "value": false
+   }
+  ],
+  ".config/Code/User/settings.json": [
+   {
+    "path": [
+     "workbench.colorTheme"
+    ],
+    "value": "Default Light+"
+   },
+   {
+    "path": [
+     "workbench.colorCustomizations"
+    ],
+    "value": {
+     "editor.background": "#ffffff",
+     "sideBar.background": "#ffffff",
+     "activityBar.background": "#ffffff",
+     "activityBarTop.background": "#ffffff",
+     "panel.background": "#ffffff",
+     "terminal.background": "#ffffff",
+     "statusBar.background": "#ffffff",
+     "breadcrumb.background": "#ffffff",
+     "editorGutter.background": "#ffffff",
+     "editorStickyScroll.background": "#ffffff",
+     "sideBarStickyScroll.background": "#ffffff",
+     "panelStickyScroll.background": "#ffffff",
+     "editorPane.background": "#ffffff",
+     "sideBarTitle.background": "#ffffff",
+     "sideBarSectionHeader.background": "#ffffff",
+     "menu.background": "#ffffff",
+     "dropdown.background": "#ffffff",
+     "quickInput.background": "#ffffff",
+     "notifications.background": "#ffffff",
+     "editorWidget.background": "#ffffff",
+     "commandCenter.background": "#ffffff",
+     "statusBar.noFolderBackground": "#ffffff",
+     "statusBar.debuggingBackground": "#ff4f18",
+     "editorGroupHeader.tabsBackground": "#ffffff",
+     "editorGroupHeader.noTabsBackground": "#ffffff",
+     "titleBar.activeBackground": "#ffffff",
+     "titleBar.inactiveBackground": "#ffffff",
+     "titleBar.activeForeground": "#111113",
+     "titleBar.border": "#ececef",
+     "tab.activeBackground": "#f4f4f6",
+     "tab.inactiveBackground": "#ffffff",
+     "tab.unfocusedActiveBackground": "#f4f4f6",
+     "tab.unfocusedInactiveBackground": "#ffffff",
+     "tab.border": "#ffffff",
+     "tab.activeBorderTop": "#ff4f18",
+     "editorGroupHeader.tabsBorder": "#ececef",
+     "sideBar.border": "#ececef",
+     "activityBar.border": "#ececef",
+     "panel.border": "#ececef",
+     "statusBar.border": "#ececef",
+     "editorGroup.border": "#ececef",
+     "menu.border": "#ececef",
+     "editorWidget.border": "#ececef",
+     "widget.shadow": "#00000018",
+     "foreground": "#111113",
+     "sideBar.foreground": "#111113",
+     "sideBarTitle.foreground": "#5a5a60",
+     "activityBar.foreground": "#111113",
+     "activityBar.inactiveForeground": "#a4a4aa",
+     "activityBar.activeBorder": "#ff4f18",
+     "activityBarBadge.background": "#ff4f18",
+     "activityBarBadge.foreground": "#ffffff",
+     "statusBar.foreground": "#5a5a60",
+     "statusBar.debuggingForeground": "#ffffff",
+     "statusBarItem.remoteBackground": "#111113",
+     "statusBarItem.remoteForeground": "#ffffff",
+     "tab.activeForeground": "#111113",
+     "tab.inactiveForeground": "#5a5a60",
+     "list.activeSelectionBackground": "#111113",
+     "list.activeSelectionForeground": "#ffffff",
+     "list.activeSelectionIconForeground": "#ffffff",
+     "list.inactiveSelectionBackground": "#e9e9ec",
+     "list.inactiveSelectionForeground": "#111113",
+     "list.hoverBackground": "#f4f4f6",
+     "list.highlightForeground": "#ff4f18",
+     "button.background": "#111113",
+     "button.foreground": "#ffffff",
+     "button.hoverBackground": "#33333a",
+     "badge.background": "#111113",
+     "badge.foreground": "#ffffff",
+     "focusBorder": "#11111340",
+     "input.background": "#f4f4f6",
+     "input.border": "#ececef",
+     "editorCursor.foreground": "#ff4f18",
+     "editor.lineHighlightBackground": "#f8f8f9",
+     "editor.selectionBackground": "#dcdce2",
+     "editorLineNumber.foreground": "#b4b4ba",
+     "editorLineNumber.activeForeground": "#111113",
+     "progressBar.background": "#ff4f18",
+     "terminal.foreground": "#111113",
+     "terminalCursor.foreground": "#ff4f18"
+    }
+   }
+  ],
+  ".config/Code - OSS/User/settings.json": [
+   {
+    "path": [
+     "workbench.colorTheme"
+    ],
+    "value": "Default Light+"
+   },
+   {
+    "path": [
+     "workbench.colorCustomizations"
+    ],
+    "value": {
+     "editor.background": "#ffffff",
+     "sideBar.background": "#ffffff",
+     "activityBar.background": "#ffffff",
+     "activityBarTop.background": "#ffffff",
+     "panel.background": "#ffffff",
+     "terminal.background": "#ffffff",
+     "statusBar.background": "#ffffff",
+     "breadcrumb.background": "#ffffff",
+     "editorGutter.background": "#ffffff",
+     "editorStickyScroll.background": "#ffffff",
+     "sideBarStickyScroll.background": "#ffffff",
+     "panelStickyScroll.background": "#ffffff",
+     "editorPane.background": "#ffffff",
+     "sideBarTitle.background": "#ffffff",
+     "sideBarSectionHeader.background": "#ffffff",
+     "menu.background": "#ffffff",
+     "dropdown.background": "#ffffff",
+     "quickInput.background": "#ffffff",
+     "notifications.background": "#ffffff",
+     "editorWidget.background": "#ffffff",
+     "commandCenter.background": "#ffffff",
+     "statusBar.noFolderBackground": "#ffffff",
+     "statusBar.debuggingBackground": "#ff4f18",
+     "editorGroupHeader.tabsBackground": "#ffffff",
+     "editorGroupHeader.noTabsBackground": "#ffffff",
+     "titleBar.activeBackground": "#ffffff",
+     "titleBar.inactiveBackground": "#ffffff",
+     "titleBar.activeForeground": "#111113",
+     "titleBar.border": "#ececef",
+     "tab.activeBackground": "#f4f4f6",
+     "tab.inactiveBackground": "#ffffff",
+     "tab.unfocusedActiveBackground": "#f4f4f6",
+     "tab.unfocusedInactiveBackground": "#ffffff",
+     "tab.border": "#ffffff",
+     "tab.activeBorderTop": "#ff4f18",
+     "editorGroupHeader.tabsBorder": "#ececef",
+     "sideBar.border": "#ececef",
+     "activityBar.border": "#ececef",
+     "panel.border": "#ececef",
+     "statusBar.border": "#ececef",
+     "editorGroup.border": "#ececef",
+     "menu.border": "#ececef",
+     "editorWidget.border": "#ececef",
+     "widget.shadow": "#00000018",
+     "foreground": "#111113",
+     "sideBar.foreground": "#111113",
+     "sideBarTitle.foreground": "#5a5a60",
+     "activityBar.foreground": "#111113",
+     "activityBar.inactiveForeground": "#a4a4aa",
+     "activityBar.activeBorder": "#ff4f18",
+     "activityBarBadge.background": "#ff4f18",
+     "activityBarBadge.foreground": "#ffffff",
+     "statusBar.foreground": "#5a5a60",
+     "statusBar.debuggingForeground": "#ffffff",
+     "statusBarItem.remoteBackground": "#111113",
+     "statusBarItem.remoteForeground": "#ffffff",
+     "tab.activeForeground": "#111113",
+     "tab.inactiveForeground": "#5a5a60",
+     "list.activeSelectionBackground": "#111113",
+     "list.activeSelectionForeground": "#ffffff",
+     "list.activeSelectionIconForeground": "#ffffff",
+     "list.inactiveSelectionBackground": "#e9e9ec",
+     "list.inactiveSelectionForeground": "#111113",
+     "list.hoverBackground": "#f4f4f6",
+     "list.highlightForeground": "#ff4f18",
+     "button.background": "#111113",
+     "button.foreground": "#ffffff",
+     "button.hoverBackground": "#33333a",
+     "badge.background": "#111113",
+     "badge.foreground": "#ffffff",
+     "focusBorder": "#11111340",
+     "input.background": "#f4f4f6",
+     "input.border": "#ececef",
+     "editorCursor.foreground": "#ff4f18",
+     "editor.lineHighlightBackground": "#f8f8f9",
+     "editor.selectionBackground": "#dcdce2",
+     "editorLineNumber.foreground": "#b4b4ba",
+     "editorLineNumber.activeForeground": "#111113",
+     "progressBar.background": "#ff4f18",
+     "terminal.foreground": "#111113",
+     "terminalCursor.foreground": "#ff4f18"
+    }
+   }
+  ],
+  ".config/millennium/config.json": [
+   {
+    "path": [
+     "themes",
+     "activeTheme"
+    ],
+    "value": "Ultrawhite"
+   }
+  ]
+ },
+ "ini": {
+  ".config/kdeglobals": {
+   "Colors:Button\nBackgroundAlternate": "236,236,238",
+   "Colors:Button\nBackgroundNormal": "243,243,244",
+   "Colors:Button\nDecorationFocus": "17,17,19",
+   "Colors:Button\nDecorationHover": "17,17,19",
+   "Colors:Button\nForegroundActive": "217,61,10",
+   "Colors:Button\nForegroundInactive": "107,107,112",
+   "Colors:Button\nForegroundLink": "217,61,10",
+   "Colors:Button\nForegroundNegative": "229,52,29",
+   "Colors:Button\nForegroundNeutral": "201,130,0",
+   "Colors:Button\nForegroundNormal": "17,17,19",
+   "Colors:Button\nForegroundPositive": "30,158,87",
+   "Colors:Button\nForegroundVisited": "107,107,112",
+   "Colors:Complementary\nBackgroundAlternate": "247,247,248",
+   "Colors:Complementary\nBackgroundNormal": "255,255,255",
+   "Colors:Complementary\nDecorationFocus": "17,17,19",
+   "Colors:Complementary\nDecorationHover": "17,17,19",
+   "Colors:Complementary\nForegroundActive": "217,61,10",
+   "Colors:Complementary\nForegroundInactive": "107,107,112",
+   "Colors:Complementary\nForegroundLink": "217,61,10",
+   "Colors:Complementary\nForegroundNegative": "229,52,29",
+   "Colors:Complementary\nForegroundNeutral": "201,130,0",
+   "Colors:Complementary\nForegroundNormal": "17,17,19",
+   "Colors:Complementary\nForegroundPositive": "30,158,87",
+   "Colors:Complementary\nForegroundVisited": "107,107,112",
+   "Colors:Selection\nBackgroundAlternate": "51,51,58",
+   "Colors:Selection\nBackgroundNormal": "17,17,19",
+   "Colors:Selection\nDecorationFocus": "17,17,19",
+   "Colors:Selection\nDecorationHover": "17,17,19",
+   "Colors:Selection\nForegroundActive": "255,255,255",
+   "Colors:Selection\nForegroundInactive": "217,217,220",
+   "Colors:Selection\nForegroundLink": "255,255,255",
+   "Colors:Selection\nForegroundNegative": "255,255,255",
+   "Colors:Selection\nForegroundNeutral": "255,255,255",
+   "Colors:Selection\nForegroundNormal": "255,255,255",
+   "Colors:Selection\nForegroundPositive": "255,255,255",
+   "Colors:Selection\nForegroundVisited": "255,255,255",
+   "Colors:Tooltip\nBackgroundAlternate": "247,247,248",
+   "Colors:Tooltip\nBackgroundNormal": "255,255,255",
+   "Colors:Tooltip\nDecorationFocus": "17,17,19",
+   "Colors:Tooltip\nDecorationHover": "17,17,19",
+   "Colors:Tooltip\nForegroundActive": "217,61,10",
+   "Colors:Tooltip\nForegroundInactive": "107,107,112",
+   "Colors:Tooltip\nForegroundLink": "217,61,10",
+   "Colors:Tooltip\nForegroundNegative": "229,52,29",
+   "Colors:Tooltip\nForegroundNeutral": "201,130,0",
+   "Colors:Tooltip\nForegroundNormal": "17,17,19",
+   "Colors:Tooltip\nForegroundPositive": "30,158,87",
+   "Colors:Tooltip\nForegroundVisited": "107,107,112",
+   "Colors:View\nBackgroundAlternate": "247,247,248",
+   "Colors:View\nBackgroundNormal": "255,255,255",
+   "Colors:View\nDecorationFocus": "17,17,19",
+   "Colors:View\nDecorationHover": "17,17,19",
+   "Colors:View\nForegroundActive": "217,61,10",
+   "Colors:View\nForegroundInactive": "107,107,112",
+   "Colors:View\nForegroundLink": "217,61,10",
+   "Colors:View\nForegroundNegative": "229,52,29",
+   "Colors:View\nForegroundNeutral": "201,130,0",
+   "Colors:View\nForegroundNormal": "17,17,19",
+   "Colors:View\nForegroundPositive": "30,158,87",
+   "Colors:View\nForegroundVisited": "107,107,112",
+   "Colors:Window\nBackgroundAlternate": "247,247,248",
+   "Colors:Window\nBackgroundNormal": "255,255,255",
+   "Colors:Window\nDecorationFocus": "17,17,19",
+   "Colors:Window\nDecorationHover": "17,17,19",
+   "Colors:Window\nForegroundActive": "217,61,10",
+   "Colors:Window\nForegroundInactive": "107,107,112",
+   "Colors:Window\nForegroundLink": "217,61,10",
+   "Colors:Window\nForegroundNegative": "229,52,29",
+   "Colors:Window\nForegroundNeutral": "201,130,0",
+   "Colors:Window\nForegroundNormal": "17,17,19",
+   "Colors:Window\nForegroundPositive": "30,158,87",
+   "Colors:Window\nForegroundVisited": "107,107,112",
+   "Icons\nTheme": "Colloid-Light",
+   "WM\nactiveBackground": "255,255,255",
+   "WM\nactiveForeground": "17,17,19",
+   "WM\ninactiveBackground": "255,255,255",
+   "WM\ninactiveForeground": "107,107,112",
+   "General\nfont": "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+   "General\nmenuFont": "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+   "General\ntoolBarFont": "Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+   "General\nfixed": "Adwaita Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1",
+   "General\nAccentColor": "17,17,19"
+  },
+  ".config/dolphinrc": {
+   "UiSettings\nColorScheme": "Ultrawhite"
+  },
+  ".config/qt5ct/qt5ct.conf": {
+   "Appearance\nicon_theme": "Colloid-Light",
+   "Appearance\nstyle": "kvantum"
+  },
+  ".config/qt6ct/qt6ct.conf": {
+   "Appearance\nicon_theme": "Colloid-Light",
+   "Appearance\nstyle": "kvantum",
+   "Fonts\nfixed": "\"Adwaita Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\"",
+   "Fonts\ngeneral": "\"Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\""
+  },
+  ".config/Kvantum/kvantum.kvconfig": {
+   "General\ntheme": "Ultrawhite",
+   "Applications\nKvGlass": ""
+  },
+  ".config/btop/btop.conf": {
+   "\ntheme_background": "false",
+   "\ncolor_theme": "\"ultrawhite\""
+  },
+  ".config/gtk-3.0/settings.ini": {
+   "Settings\ngtk-application-prefer-dark-theme": "0"
+  },
+  ".config/gtk-4.0/settings.ini": {
+   "Settings\ngtk-application-prefer-dark-theme": "0"
+  },
+  ".local/share/applications/ai.storyteller.artcraft-launcher.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/artcraft-white.png"
+  },
+  ".local/share/applications/chromium.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/customchromium.png"
+  },
+  ".local/share/applications/code.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/vsc.png"
+  },
+  ".local/share/applications/com.chatterino.chatterino.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/chatterino.png"
+  },
+  ".local/share/applications/com.gabm.satty.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/satty.png"
+  },
+  ".local/share/applications/com.obsproject.Studio.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/obs.png"
+  },
+  ".local/share/applications/dms-settings.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/dms.png"
+  },
+  ".local/share/applications/firefox.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/firefox.png"
+  },
+  ".local/share/applications/gwenview.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/gwenview.png"
+  },
+  ".local/share/applications/jdownloader.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/jdownloader.png"
+  },
+  ".local/share/applications/me.kavishdevar.librepods.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/Airpods.png"
+  },
+  ".local/share/applications/obsidian.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/obsidian.png"
+  },
+  ".local/share/applications/org.kde.ark.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/arkcropped.png"
+  },
+  ".local/share/applications/org.kde.dolphin.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/customdolphininvert.png"
+  },
+  ".local/share/applications/org.kde.gwenview.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/gwenview.png"
+  },
+  ".local/share/applications/org.vinegarhq.Sober.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/RobloxCustomFullWhite.png"
+  },
+  ".local/share/applications/roblox-studio.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/studio.png"
+  },
+  ".local/share/applications/spotify.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/spotifyinvert.png"
+  },
+  ".local/share/applications/steam.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/steam1.png"
+  },
+  ".local/share/applications/uxplay.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/airplay.png"
+  },
+  ".local/share/applications/vesktop.desktop": {
+   "Desktop Entry\nIcon": "@HOME@/.local/share/rice-themes/icons/discordcustominvert.png"
+  }
+ },
+ "files": {
+  ".config/hypr/dms/layout.lua": {
+   "text": "-- Auto-generated by DMS — do not edit manually\n\nhl.config({\n\tgeneral = {\n\t\tgaps_in = 6,\n\t\tgaps_out = 10,\n\t\tborder_size = 0,\n\t\tresize_on_border = true,\n\t},\n\tdecoration = {\n\t\trounding = 22,\n\t\tblur = {\n\t\t\tsize = 5,\n\t\t\tpasses = 2,\n\t\t},\n\t},\n\tgroup = {\n\t\tgroupbar = {\n\t\t\tmiddle_click_close = false,\n\t\t},\n\t},\n})\n\n-- Hand-written or migrated hyprland.lua often lacks these; Hyprland would tween every DMS layer move.\nhl.layer_rule({ match = { namespace = \"^(quickshell)$\" }, no_anim = true })\nhl.layer_rule({ match = { namespace = \"^dms:.*\" }, no_anim = true })\n\nhl.layer_rule({\n\tmatch = { namespace = \"^dms:.*$\" },\n\txray = true,\n})\n\nhl.layer_rule({\n\tmatch = { namespace = \"^dms:bar$\" },\n\txray = true,\n})\n\nhl.layer_rule({\n\tmatch = { namespace = \"^dms:dankisland$\" },\n\txray = true,\n})\n"
+  },
+  ".config/gtk-3.0/gtk.css": {
+   "text": "/* The shell writes its colours to dank-colors.css; the white paper rules below stay on top. */\n@import url(\"dank-colors.css\");\n\nwindow.background, dialog.background { background-color: #fff; color: #111113; }\nheaderbar, .titlebar, toolbar, actionbar, notebook > header, notebook > stack, stack, scrolledwindow, viewport, treeview.view, list, .view, .sidebar { background-color: #fff; background-image: none; }\nheaderbar, .titlebar { border-color: #ececef; box-shadow: none; color: #111113; }\nrow:selected, treeview.view:selected, .view:selected, menuitem:hover, selection { background-color: #111113; color: #fff; }\nmenu, .menu, popover.background { background-color: #fff; color: #111113; border: 1px solid #e4e4e8; border-radius: 14px; }\nbutton { background-image: none; background-color: #f3f3f4; border-color: transparent; border-radius: 12px; box-shadow: none; color: #111113; text-shadow: none; }\nbutton:hover { background-color: #e9e9ec; }\nbutton.suggested-action, button:checked { background-color: #111113; color: #fff; }\nentry { background-image: none; background-color: #f3f3f4; border-color: transparent; border-radius: 12px; box-shadow: none; color: #111113; }\nentry:focus { border-color: #111113; }\ncheck:checked, radio:checked, switch:checked, scale highlight, progressbar progress, levelbar block.filled { background-color: #111113; background-image: none; border-color: #111113; color: #fff; }\n*:link { color: #c93a00; }\n"
+  },
+  ".config/gtk-4.0/gtk.css": {
+   "text": "/* The shell writes its colours to dank-colors.css; the white paper colours below stay on top. */\n@import url(\"dank-colors.css\");\n\n:root {\n  --window-bg-color: #fff; --window-fg-color: #111113; --view-bg-color: #fff; --view-fg-color: #111113;\n  --headerbar-bg-color: #fff; --headerbar-fg-color: #111113; --headerbar-backdrop-color: #fff; --headerbar-shade-color: rgb(0 0 0 / 6%);\n  --sidebar-bg-color: #fff; --sidebar-fg-color: #111113; --sidebar-backdrop-color: #fff; --sidebar-border-color: #ececef;\n  --secondary-sidebar-bg-color: #fff; --secondary-sidebar-backdrop-color: #fff;\n  --card-bg-color: #f5f5f6; --card-fg-color: #111113; --card-shade-color: rgb(0 0 0 / 7%); --thumbnail-bg-color: #f5f5f6;\n  --dialog-bg-color: #fff; --dialog-fg-color: #111113; --popover-bg-color: #fff; --popover-fg-color: #111113;\n  --accent-bg-color: #111113; --accent-fg-color: #fff; --accent-color: #111113;\n  --window-radius: 0; --card-radius: 16px;\n}\n@define-color window_bg_color #ffffff;\n@define-color window_fg_color #111113;\n@define-color view_bg_color #ffffff;\n@define-color view_fg_color #111113;\n@define-color headerbar_bg_color #ffffff;\n@define-color headerbar_fg_color #111113;\n@define-color headerbar_backdrop_color #ffffff;\n@define-color sidebar_bg_color #ffffff;\n@define-color sidebar_fg_color #111113;\n@define-color sidebar_backdrop_color #ffffff;\n@define-color card_bg_color #f5f5f6;\n@define-color card_fg_color #111113;\n@define-color dialog_bg_color #ffffff;\n@define-color dialog_fg_color #111113;\n@define-color popover_bg_color #ffffff;\n@define-color popover_fg_color #111113;\n@define-color accent_bg_color #111113;\n@define-color accent_fg_color #ffffff;\n@define-color accent_color #111113;\n\n.navigation-sidebar row:selected, .navigation-sidebar child:selected { background-color: #111113; color: #fff; }\npopover > contents { border-radius: 16px; }\n"
+  },
+  "@FIREFOX@/chrome/userContent.css": {
+   "text": "/* Liquid Glass inside the page area. Dark pages lose their background; all other\n   pages keep their own colours. userChrome.css makes the whole page area slightly see-through on top of that.\n   To leave a website alone, add  @-moz-document domain(\"example.com\")  rules at the bottom. */\n\n/* Start pages of Ultrawhite */\n@media (prefers-color-scheme: light) {\n  @-moz-document url(\"about:newtab\"), url(\"about:home\"), url(\"about:blank\"), url(\"about:privatebrowsing\") {\n    :root, body { --background-color-canvas: #fff !important; --newtab-background-color: #fff !important; --newtab-background-color-secondary: #f5f5f6 !important; --newtab-text-primary-color: #111113 !important; }\n  }\n  @-moz-document regexp(\"moz-extension://.*/new_tab\\\\.html.*\") {\n    :root { --background: #fff !important; --foreground: #111113 !important; --foreground50: rgba(17, 17, 19, .45) !important; --foreground75: rgba(17, 17, 19, .08) !important; }\n  }\n}\n\n@property --lg-scheme { syntax: \"<color>\"; inherits: true; initial-value: #fff; }\n\n/* ======== Liquid Glass ======== */\n@media (prefers-color-scheme: dark) {\n  /* start pages: Firefox's own and the Min Tab extension */\n  @-moz-document url(\"about:newtab\"), url(\"about:home\"), url(\"about:blank\"), url(\"about:privatebrowsing\") {\n    :root, html, body {\n      background: transparent !important; color-scheme: dark !important;\n      --background-color-canvas: transparent !important; --newtab-background-color: transparent !important; --newtab-background-color-secondary: rgba(255, 255, 255, .13) !important;\n      --newtab-text-primary-color: #fff !important; --newtab-contextual-text-primary-color: #fff !important; --newtab-contextual-text-secondary-color: rgba(255, 255, 255, .8) !important;\n    }\n    .wordmark { fill: #fff !important; }\n    .top-site-outer .title, .top-site-outer .title-label { color: #fff !important; text-shadow: none !important; }\n  }\n  @-moz-document regexp(\"moz-extension://.*/new_tab\\\\.html.*\") {\n    :root { --background: transparent !important; --foreground: rgba(255, 255, 255, .92) !important; --foreground50: rgba(255, 255, 255, .38) !important; --foreground75: rgba(255, 255, 255, .10) !important; }\n  }\n\n  @-moz-document regexp(\"(https?|file)://.*\") {\n    /* #000 on pages that say they are dark, #fff on all others */\n    :root { --lg-scheme: light-dark(#fff, #000); }\n    :root:is(.dark, .dark-mode, .dark-theme, .theme-dark, .tw-root--theme-dark, [dark], [theme=\"dark\"], [data-theme=\"dark\" i], [data-mode=\"dark\"],\n      [data-color-mode=\"dark\"], [data-color-mode=\"auto\"], [data-color-scheme=\"dark\"], [data-bs-theme=\"dark\"], [style*=\"color-scheme: dark\"]) {\n      --lg-scheme: #000; background: transparent !important;\n    }\n\n    /* white paper for light pages that set no background; any colour the page sets itself wins */\n    body { background-color: light-dark(#fff, transparent); }\n\n    @container style(--lg-scheme: #000) {\n      body, body > main, :is(#root, #app, #__next, #__nuxt, #page, #wrapper) { background-color: transparent !important; }\n      body { background-image: none !important; }\n    }\n  }\n\n  /* Sites that need a hand */\n  @-moz-document domain(\"youtube.com\") {\n    html[dark] { --yt-spec-base-background: transparent !important; }\n    html[dark] ytd-app { background: transparent !important; }\n    html[dark] :is(#background.ytd-masthead, #guide-content.ytd-app, #chips-wrapper) { background: rgba(20, 20, 24, .62) !important; backdrop-filter: blur(24px) saturate(1.5); }\n  }\n  @-moz-document domain(\"reddit.com\") {\n    :root.theme-dark :is(shreddit-app, shreddit-post, .main-container) { background-color: transparent !important; }\n    :root.theme-dark aside.bg-neutral-background-weak { background: rgba(255, 255, 255, .08) !important; }\n  }\n  @-moz-document domain(\"twitch.tv\") {\n    :root.tw-root--theme-dark :is(body, .side-nav, .top-nav__menu, .channel-root__right-column) { background: rgba(20, 20, 24, .30) !important; }\n    :root.tw-root--theme-dark body { background: transparent !important; }\n  }\n  @-moz-document domain(\"duckduckgo.com\") {\n    @media (prefers-color-scheme: dark) {\n      :root, body, .site-wrapper { background: transparent !important; }\n      #header_wrapper { background: rgba(20, 20, 24, .62) !important; backdrop-filter: blur(24px); }\n    }\n  }\n  @-moz-document domain(\"claude.ai\") {\n    @media (prefers-color-scheme: dark) {\n      :root { --cds-page-bg: transparent !important; }\n      :is(body, .min-h-screen, .min-h-dvh, .h-screen, .h-dvh, .h-full):is(.bg-page, .bg-surface-0, .bg-surface-1) { background-color: transparent !important; }\n    }\n  }\n}\n"
+  },
+  ".nanorc": {
+   "text": "# Ultrawhite colours: black on paper, orange for hits.\ninclude \"/usr/share/nano/*.nanorc\"\nset titlecolor bold,#fff,#111\nset promptcolor #fff,#111\nset statuscolor bold,#183\nset errorcolor bold,#fff,#d31\nset selectedcolor #fff,#111\nset spotlightcolor #fff,#f41\nset numbercolor #aab\nset keycolor bold,#d31\nset functioncolor #556\nset scrollercolor #111\n"
+  },
+  ".config/spotifast/themes/Glass.json": {
+   "text": "{\n  \"base\": \"light\",\n  \"colors\": {\n    \"window\": \"#ffffff\",\n    \"panel\": \"#ffffff\",\n    \"surface\": \"#f5f5f6\",\n    \"surface_hover\": \"#ededf0\",\n    \"surface_active\": \"#e2e2e6\",\n    \"outline\": \"#e4e4e8\",\n    \"text\": \"#111113\",\n    \"secondary\": \"#5a5a60\",\n    \"dim\": \"#9a9aa0\",\n    \"accent\": \"#ff4f18\",\n    \"accent_hover\": \"#e8430f\",\n    \"on_accent\": \"#ffffff\",\n    \"danger\": \"#e5341d\",\n    \"warning\": \"#d97700\",\n    \"overlay\": \"#ffffff\",\n    \"shadow\": \"#1a1a2229\",\n    \"tint\": \"#ff4f1814\"\n  }\n}\n"
+  }
+ },
+ "tails": {
+  ".config/hypr/hyprland.lua": "require(\"ultrawhite\") -- Ultrawhite look, must stay last\n",
+  ".config/kitty/kitty.conf": "# Ultrawhite look, must stay last\ninclude ultrawhite.conf\n",
+  ".config/vesktop/settings/quickCss.css": "/* === Ultrawhite (added 2026-12-29) === */\n/* The account stays in Discord's dark mode, so its dark colours are replaced by light ones here. */\n.theme-dark, .theme-light {\n    color-scheme: light;\n\n    /* Discord's own colours */\n    --app-frame-background: #fff !important; --background-base-low: #fff !important; --background-base-lower: #fff !important; --background-base-lowest: #fff !important;\n    --background-surface-high: #fff !important; --background-surface-higher: #fff !important; --background-surface-highest: #fff !important; --badge-expressive-text: #fff !important;\n    --badge-inverted-text: #fff !important; --bg-surface-raised: #fff !important; --card-background-default: #fff !important; --channel-background-default: #fff !important;\n    --chat-background: #fff !important; --chat-background-default: #fff !important; --control-expressive-icon-active: #fff !important; --control-expressive-icon-default: #fff !important;\n    --control-expressive-icon-hover: #fff !important; --control-expressive-text-active: #fff !important; --control-expressive-text-default: #fff !important;\n    --control-expressive-text-hover: #fff !important; --embed-background: #fff !important; --embed-background-alternate: #fff !important; --icon-invert: #fff !important;\n    --modal-background: #fff !important; --modal-footer-background: #fff !important; --panel-bg: #fff !important; --status-warning-text: #fff !important; --switch-thumb-icon-default: #fff !important;\n    --text-invert: #fff !important; --user-profile-activity-toolbar-background: #fff !important; --user-profile-overlay-background: #fff !important; --user-profile-toolbar-background: #fff !important;\n    --background-primary: #fff !important; --background-secondary: #fff !important; --background-tertiary: #fff !important; --background-floating: #fff !important; --bg-base-primary: #fff !important;\n    --bg-base-secondary: #fff !important; --bg-base-tertiary: #fff !important; --bg-surface-overlay: #fff !important; --control-primary-text-default: #fff !important;\n    --control-primary-text-hover: #fff !important; --control-primary-text-active: #fff !important; --control-primary-icon-default: #fff !important;\n    --app-frame-border: #ececef !important; --border-muted: #ececef !important; --border-subtle: #ececef !important; --card-border-default: #ececef !important; --chat-border: #ececef !important;\n    --checkbox-border-active: #ececef !important; --checkbox-border-selected-default: #ececef !important; --checkbox-border-selected-hover: #ececef !important;\n    --control-critical-secondary-border-active: #ececef !important; --control-critical-secondary-border-default: #ececef !important; --control-critical-secondary-border-hover: #ececef !important;\n    --control-icon-only-border-active: #ececef !important; --control-icon-only-border-hover: #ececef !important; --control-overlay-secondary-border-active: #ececef !important;\n    --control-overlay-secondary-border-default: #ececef !important; --control-overlay-secondary-border-hover: #ececef !important; --control-secondary-border-active: #ececef !important;\n    --control-secondary-border-default: #ececef !important; --control-secondary-border-hover: #ececef !important; --radio-border-active: #ececef !important;\n    --radio-border-selected-default: #ececef !important; --radio-border-selected-hover: #ececef !important; --reaction-border-default: #ececef !important; --reaction-border-hover: #ececef !important;\n    --switch-border-selected-default: #ececef !important; --switch-border-selected-hover: #ececef !important; --user-profile-border: #ececef !important;\n    --user-profile-toolbar-border: #ececef !important;\n    --background-accent: #6d6f78 !important;\n    --background-code: rgba(17, 17, 19, .05) !important; --checkbox-background-default: rgba(17, 17, 19, .05) !important; --checkbox-background-hover: rgba(17, 17, 19, .05) !important;\n    --input-background-default: rgba(17, 17, 19, .05) !important; --input-border-readonly: rgba(17, 17, 19, .05) !important; --message-highlight-background-hover: rgba(17, 17, 19, .05) !important;\n    --radio-background-default: rgba(17, 17, 19, .05) !important; --radio-background-hover: rgba(17, 17, 19, .05) !important; --radio-foreground-default: rgba(17, 17, 19, .05) !important;\n    --radio-foreground-hover: rgba(17, 17, 19, .05) !important; --switch-background-default: rgba(17, 17, 19, .05) !important; --switch-background-hover: rgba(17, 17, 19, .05) !important;\n    --background-mod-subtle: rgba(17, 17, 19, .05) !important; --background-mod-muted: rgba(17, 17, 19, .05) !important; --background-modifier-hover: rgba(17, 17, 19, .05) !important;\n    --message-background-hover: rgba(17, 17, 19, .05) !important; --interactive-background-hover: rgba(17, 17, 19, .05) !important;\n    --control-secondary-background-default: rgba(17, 17, 19, .05) !important; --reaction-background-default: rgba(17, 17, 19, .05) !important;\n    --reaction-background-hover: rgba(17, 17, 19, .05) !important;\n    --background-mod-strong: rgba(17, 17, 19, .09) !important; --control-critical-secondary-background-active: rgba(17, 17, 19, .09) !important;\n    --control-icon-only-background-active: rgba(17, 17, 19, .09) !important; --control-secondary-background-active: rgba(17, 17, 19, .09) !important;\n    --interactive-background-selected: rgba(17, 17, 19, .09) !important; --keyword-highlight-background: rgba(17, 17, 19, .09) !important;\n    --progressbar-track-background: rgba(17, 17, 19, .09) !important; --reaction-background-active: rgba(17, 17, 19, .09) !important;\n    --redesign-button-tertiary-pressed-background: rgba(17, 17, 19, .09) !important; --togglebutton-background-selected-active: rgba(17, 17, 19, .09) !important;\n    --background-mod-normal: rgba(17, 17, 19, .09) !important; --background-modifier-active: rgba(17, 17, 19, .09) !important; --background-modifier-selected: rgba(17, 17, 19, .09) !important;\n    --background-modifier-accent: rgba(17, 17, 19, .09) !important; --interactive-background-active: rgba(17, 17, 19, .09) !important;\n    --control-secondary-background-hover: rgba(17, 17, 19, .09) !important;\n    --background-scrim: rgba(17, 17, 19, .32) !important; --context-menu-backdrop-background: rgba(17, 17, 19, .32) !important;\n    --background-secondary-alt: #f3f3f4 !important; --card-primary-pressed-bg: #f3f3f4 !important; --card-secondary-pressed-bg: #f3f3f4 !important; --channeltextarea-background: #f3f3f4 !important;\n    --scrollbar-auto-scrollbar-color-track: #f3f3f4 !important; --spoiler-revealed-background: #f3f3f4 !important; --user-profile-note-background-focus: #f3f3f4 !important;\n    --badge-common-text: #55555b !important; --channel-icon: #55555b !important; --channels-default: #55555b !important; --checkbox-border-hover: #55555b !important;\n    --control-icon-only-icon-default: #55555b !important; --icon-subtle: #55555b !important; --input-icon-default: #55555b !important; --interactive-icon-default: #55555b !important;\n    --interactive-text-default: #55555b !important; --radio-border-hover: #55555b !important; --reaction-text-default: #55555b !important; --switch-thumb-background-default: #55555b !important;\n    --text-subtle: #55555b !important; --interactive-normal: #55555b !important; --header-secondary: #55555b !important; --text-secondary: #55555b !important;\n    --badge-expressive-background: #111113 !important; --badge-expressive-border: #111113 !important; --badge-inverted-background: #111113 !important; --badge-inverted-border: #111113 !important;\n    --badge-secondary-text: #111113 !important; --button-outline-primary-text: #111113 !important; --control-brand-foreground: #111113 !important; --control-brand-foreground-new: #111113 !important;\n    --control-expressive-background-active: #111113 !important; --control-expressive-background-default: #111113 !important; --control-expressive-background-hover: #111113 !important;\n    --control-icon-only-icon-active: #111113 !important; --control-icon-only-icon-hover: #111113 !important; --control-secondary-icon-active: #111113 !important;\n    --control-secondary-icon-default: #111113 !important; --control-secondary-icon-hover: #111113 !important; --control-secondary-text-active: #111113 !important;\n    --control-secondary-text-default: #111113 !important; --control-secondary-text-hover: #111113 !important; --icon-brand: #111113 !important; --icon-default: #111113 !important;\n    --icon-strong: #111113 !important; --input-text-default: #111113 !important; --input-text-error-default: #111113 !important; --interactive-icon-active: #111113 !important;\n    --interactive-icon-hover: #111113 !important; --interactive-text-active: #111113 !important; --interactive-text-hover: #111113 !important; --logo-primary: #111113 !important;\n    --mention-foreground: #111113 !important; --reaction-text-active: #111113 !important; --reaction-text-hover: #111113 !important; --reaction-text-reacted-default: #111113 !important;\n    --redesign-button-tertiary-pressed-text: #111113 !important; --redesign-button-tertiary-text: #111113 !important; --tabs-indicator-default: #111113 !important;\n    --tabs-indicator-overlay: #111113 !important; --text-code: #111113 !important; --text-code-title: #111113 !important; --text-code-variable: #111113 !important; --text-default: #111113 !important;\n    --text-strong: #111113 !important; --textbox-markdown-syntax: #111113 !important; --togglebutton-critical-icon-default: #111113 !important; --togglebutton-critical-icon-hover: #111113 !important;\n    --togglebutton-icon-active: #111113 !important; --togglebutton-icon-default: #111113 !important; --togglebutton-icon-hover: #111113 !important;\n    --togglebutton-icon-only-icon-active: #111113 !important; --togglebutton-icon-only-icon-default: #111113 !important; --togglebutton-icon-only-icon-hover: #111113 !important;\n    --togglebutton-icon-only-icon-selected: #111113 !important; --togglebutton-icon-only-icon-selected-hover: #111113 !important; --togglebutton-icon-selected: #111113 !important;\n    --togglebutton-icon-selected-hover: #111113 !important; --interactive-hover: #111113 !important; --interactive-active: #111113 !important; --header-primary: #111113 !important;\n    --text-primary: #111113 !important; --text-normal: #111113 !important; --control-primary-background-default: #111113 !important; --control-brand-background-default: #111113 !important;\n    --badge-background-brand: #111113 !important; --badge-brand-bg: #111113 !important; --background-brand: #111113 !important; --bg-brand: #111113 !important;\n    --checkbox-background-selected-default: #111113 !important; --switch-background-selected-default: #111113 !important; --radio-background-selected-default: #111113 !important;\n    --border-feedback-critical: #b92733 !important; --control-critical-secondary-icon-active: #b92733 !important; --control-critical-secondary-icon-default: #b92733 !important;\n    --control-critical-secondary-icon-hover: #b92733 !important; --control-critical-secondary-text-active: #b92733 !important; --control-critical-secondary-text-default: #b92733 !important;\n    --control-critical-secondary-text-hover: #b92733 !important; --icon-feedback-critical: #b92733 !important; --icon-voice-disconnected: #b92733 !important;\n    --input-border-error-default: #b92733 !important; --text-feedback-critical: #b92733 !important; --text-voice-disconnected: #b92733 !important;\n    --border-feedback-info: #0361bc !important; --icon-feedback-info: #0361bc !important; --text-feedback-info: #0361bc !important;\n    --border-feedback-positive: #01713a !important; --icon-feedback-positive: #01713a !important; --text-feedback-positive: #01713a !important;\n    --border-feedback-warning: #945300 !important; --icon-feedback-warning: #945300 !important; --text-feedback-warning: #945300 !important;\n    --border-focus: #408eec !important;\n    --border-normal: #d9d9de !important; --border-strong: #d9d9de !important; --input-border-default: #d9d9de !important; --input-border-hover: #d9d9de !important;\n    --reaction-border-active: #d9d9de !important; --spine-default: #d9d9de !important; --switch-border-default: #d9d9de !important; --switch-border-hover: #d9d9de !important;\n    --channel-text-area-placeholder: #6b6b72 !important; --chat-text-muted: #6b6b72 !important; --icon-muted: #6b6b72 !important; --input-placeholder-text-default: #6b6b72 !important;\n    --spoiler-hidden-background-hover: #6b6b72 !important; --text-code-comment: #6b6b72 !important; --text-muted: #6b6b72 !important;\n    --checkbox-border-default: #84858d !important; --radio-border-default: #84858d !important;\n    --icon-link: #c93a00 !important;\n    --icon-voice-connected: #01783e !important; --text-voice-connected: #01783e !important;\n    --icon-voice-muted: #d22d39 !important; --togglebutton-critical-icon-active: #d22d39 !important; --togglebutton-critical-icon-selected: #d22d39 !important;\n    --togglebutton-critical-icon-selected-hover: #d22d39 !important;\n    --icon-voice-speaking: #269153 !important; --text-voice-speaking: #269153 !important;\n    --interactive-muted: #a9a9b0 !important;\n    --message-automod-background-default: rgba(242, 63, 67, 0.05) !important;\n    --notice-background-critical: #ffdedd !important;\n    --notice-background-info: #e5efff !important;\n    --notice-background-positive: #c8ffd8 !important;\n    --notice-background-warning: #ffe7cf !important;\n    --notice-text-critical: #690917 !important;\n    --notice-text-info: #003873 !important;\n    --notice-text-positive: #00461f !important;\n    --notice-text-warning: #5e2700 !important;\n    --scrollbar-auto-scrollbar-color-thumb: #888991 !important;\n    --scrollbar-auto-thumb: #8f9097 !important; --spoiler-hidden-background: #8f9097 !important;\n    --scrollbar-thin-thumb: #8b8c94 !important;\n    --slider-track-background: #c5c6ca !important;\n    --status-warning-background: #af7615 !important;\n    --text-code-addition: #005f30 !important;\n    --text-code-attribute: #0158ab !important; --text-code-bullet: #0158ab !important; --text-code-link: #0158ab !important; --text-code-namespace: #0158ab !important;\n    --text-code-builtin: #884800 !important; --text-code-decorator: #884800 !important;\n    --text-code-deletion: #9e1f2a !important;\n    --text-code-error: #a9232e !important; --text-code-keyword: #a9232e !important; --text-code-section: #a9232e !important;\n    --text-code-escape: #9b277e !important; --text-code-tag: #9b277e !important; --text-code-type: #9b277e !important;\n    --text-code-number: #963b03 !important;\n    --text-code-operator: #971d28 !important;\n    --text-code-property: #00636e !important;\n    --text-code-regexp: #006734 !important; --text-code-string: #006734 !important;\n    --thread-channel-spine: #c4c9ce !important;\n    --control-primary-background-hover: #2c2c30 !important; --control-primary-background-active: #2c2c30 !important;\n    --mention-background: rgba(255, 79, 24, .14) !important;\n    --message-mentioned-background-default: rgba(255, 79, 24, .08) !important;\n    --message-mentioned-background-hover: rgba(255, 79, 24, .12) !important;\n\n    /* the Material Discord theme */\n    --app-bg: #fff !important; --main-color: #fff !important; --main-alt: #fff !important; --chat-color: #fff !important; --popout-color: #fff !important; --popout-color-with-blur: #fff !important;\n    --status-picker-color: #fff !important; --profile-body-background-color: #fff !important; --main-textarea-inner-color: #fff !important; --activity-card-color--inset: #fff !important;\n    --accent-text-color: #fff !important; --accent-text-color--material-you: #fff !important; --switch-knob-checked: #fff !important; --button-link-accent-text-color: #fff !important;\n    --tooltip-text-color: #fff !important; --alert-text-color: #fff !important; --success-text-color: #fff !important; --warning-text-color: #fff !important;\n    --server-color: transparent !important; --sidebar-panel-color: transparent !important; --message-color: transparent !important;\n    --message-color-alt: #f6f6f7 !important; --attachment-color: #f6f6f7 !important; --popout-color-alt: #f6f6f7 !important; --card-color-filled: #f6f6f7 !important;\n    --card-color-alt: #f6f6f7 !important; --activity-card-color: #f6f6f7 !important; --input-color: #f6f6f7 !important; --main-textarea-color: #f6f6f7 !important;\n    --main-textarea-color-alt: #f6f6f7 !important;\n    --message-color-hover: #efeff1 !important; --input-color-alt: #efeff1 !important; --card-color-hover: #efeff1 !important; --card-color-alt-hover: #efeff1 !important;\n    --activity-card-color--hover: #efeff1 !important; --card-button-color: #efeff1 !important; --server-folder-color: #efeff1 !important; --accent-secondary-color: #efeff1 !important;\n    --input-pill-color: #efeff1 !important;\n    --card-color-active: #e4e4e8 !important; --card-button-color-hover: #e4e4e8 !important; --activity-card-color--active: #e4e4e8 !important; --switch-slider-color: #e4e4e8 !important;\n    --switch-slider-color-modal: #e4e4e8 !important; --slider-bar-background: #e4e4e8 !important;\n    --separator-color: #ececef !important; --popout-header-border: #ececef !important; --card-border-color: #ececef !important; --main-textarea-border: #ececef !important;\n    --input-border-color: #ececef !important; --button-border-color: #ececef !important;\n    --menu-item-hover: rgba(17, 17, 19, .05) !important; --app-button-inactive: rgba(17, 17, 19, .05) !important;\n    --menu-item-select: rgba(17, 17, 19, .09) !important; --app-button-active: rgba(17, 17, 19, .09) !important;\n    --menu-item-select-accent-opacity: .09 !important;\n    --input-text-color: #111113 !important; --card-header-text-color: #111113 !important; --menu-item-text-color: #111113 !important; --accent-secondary-text-color: #111113 !important;\n    --button-link-text-color: #111113 !important; --tooltip-color: #111113 !important; --switch-slider-checked: #111113 !important; --tab-border-color: #111113 !important;\n    --input-placeholder-color: #6b6b72 !important; --main-textarea-button-color: #6b6b72 !important;\n    --switch-knob-color: #7d7d85 !important; --switch-knob-color-modal: #7d7d85 !important; --slider-mark-color: #7d7d85 !important;\n    --text-disabled: #a9a9b0 !important;\n    --scrollbar-color: #c4c4ca !important;\n    --accent-hsl: 240, 6%, 7% !important; --accent-hsl--material-you: 240, 6%, 7% !important; --button-link-color: 240, 6%, 7% !important; --button-link-accent-color: 240, 6%, 7% !important;\n    --md-ripple-color: 240, 6%, 7% !important;\n    --alert-hsl: 4, 78%, 50% !important;\n    --success-hsl: 150, 70%, 30% !important;\n    --warning-hsl: 32, 100%, 36% !important;\n    --text-link: #c93a00 !important; --text-brand: #c93a00 !important;\n    --shadow-soft: 0 8px 22px rgba(26, 26, 34, .08) !important;\n    --shadow-medium: 0 8px 24px rgba(26, 26, 34, .12) !important; --shadow-hard: 0 8px 24px rgba(26, 26, 34, .12) !important;\n    --message-radius: 20px !important;\n    --media-radius: 16px !important; --popout-radius: 16px !important;\n    --card-radius: 14px !important;\n    --card-radius-big: 22px !important;\n    --popout-radius-big: 24px !important;\n    --tooltip-radius: 12px !important;\n}\nhtml, body, #app-mount { background: #fff !important; }\n:root [class*=\"tile_\"][class*=\"Tile\"], :root [class*=\"tileChild_\"], :root [class*=\"callTile_\"] { background-color: #f3f3f4 !important; }\n:root .user-profile-sidebar { border: 1px solid #ececef !important; }\n#app-mount [class^=\"menu_\"], #app-mount [class*=\"autocomplete_\"] { background: #fff !important; border: 1px solid #ececef !important; border-radius: 16px !important; }\n/* === end of Ultrawhite === */\n"
+ }
+}

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+
+# Check if an argument is provided
+if [ -z "$1" ]; then
+    echo "Usage: cpdesktop <app-name>"
+    exit 1
+fi
+
+QUERY="$1"
+TARGET_DIR="$HOME/.local/share/applications"
+
+# Ensure the target user directory exists
+mkdir -p "$TARGET_DIR"
+
+# Directories to search for .desktop files
+SEARCH_DIRS=("/usr/share/applications" "$HOME/.local/share/applications" "/usr/local/share/applications")
+
+MATCH=""
+
+for dir in "${SEARCH_DIRS[@]}"; do
+    if [ -d "$dir" ]; then
+        # 1. Check for exact match (e.g., obsidian.desktop or input with .desktop)
+        if [ -f "$dir/$QUERY" ]; then
+            MATCH="$dir/$QUERY"
+            break
+        elif [ -f "$dir/$QUERY.desktop" ]; then
+            MATCH="$dir/$QUERY.desktop"
+            break
+        else
+            # 2. Fall back to case-insensitive partial match (*query*.desktop)
+            FOUND=$(find "$dir" -maxdepth 1 -iname "*$QUERY*.desktop" 2>/dev/null | head -n 1)
+            if [ -n "$FOUND" ]; then
+                MATCH="$FOUND"
+                break
+            fi
+        fi
+    fi
+done
+
+# If no match was found, exit with an error
+if [ -z "$MATCH" ]; then
+    echo "Error: No matching .desktop file found for '$QUERY'."
+    exit 1
+fi
+
+# Determine the destination file path
+BASENAME=$(basename "$MATCH")
+DEST_FILE="$TARGET_DIR/$BASENAME"
+
+# Copy the file
+echo "-> Found: $MATCH"
+cp "$MATCH" "$DEST_FILE"
+echo "-> Successfully copied to $DEST_FILE"
+
+# Open the copied file in nano
+nano "$DEST_FILE"

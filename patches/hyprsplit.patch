@@ -1,0 +1,20 @@
+diff --git a/init.lua b/init.lua
+index e2fbfce..6431e7e 100644
+--- a/init.lua
++++ b/init.lua
+@@ -219,6 +219,7 @@ function hyprsplit.dsp.focus(args)
+             end
+ 
+             -- check for workspace_back_and_forth
++	    --[[
+             if
+                 hl.get_config("binds.workspace_back_and_forth")
+                 and active_monitor
+@@ -235,6 +236,7 @@ function hyprsplit.dsp.focus(args)
+                     return
+                 end
+             end
++	    ]]
+ 
+             hl.dispatch(hl.dsp.focus({
+                 workspace = ws_string,

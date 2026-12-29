@@ -1,0 +1,11 @@
+/* Menus and notifications: their windows have an alpha channel too. Darker than the panels, text sits right on them. */
+@import url("./recolor.css");
+@import url("./glass.css");
+
+html, html body { background: transparent !important; }
+html .contextMenu.ContextMenuPosition { padding: 5px !important; border: none !important; border-radius: 16px; background: var(--lg-sheet) !important; box-shadow: var(--lg-rim) !important; overflow: hidden; }
+html .contextMenu .contextMenuContents { background: transparent !important; box-shadow: none !important; }
+html .contextMenu .contextMenuContents .contextMenuItem { border: none !important; border-radius: 10px; padding: 7px 12px !important; background: transparent !important; color: rgba(255, 255, 255, .92) !important; }
+html .contextMenu .contextMenuContents .contextMenuItem:not(.disabled):hover { background: var(--lg-accent) !important; color: #fff !important; }
+html .contextMenu .contextMenuContents .contextMenuItem.disabled { color: rgba(255, 255, 255, .42) !important; }
+html .DesktopToastPopup { border-radius: 18px; background: var(--lg-sheet) !important; box-shadow: var(--lg-rim) !important; }
